@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jspecify.annotations.NonNull;
 import work.lqdfxnet.lqdfxsextras.block.ModBlocks;
-import work.lqdfxnet.lqdfxsextras.block.mini.MiniBlock;
 import work.lqdfxnet.lqdfxsextras.item.ModItems;
 import work.lqdfxnet.lqdfxsextras.lqdfxsextras;
 
@@ -55,7 +54,6 @@ public class ModModelProvider extends ModelProvider {
                 .filter(holder -> holder.value() != ModBlocks.STONE_CRUSHER_BLOCK.get())
                 .filter(holder -> holder.value() != ModBlocks.SAWMILL.get())
                 .filter(holder -> holder.value() != ModBlocks.GRASS_CARPET.get())
-                .filter(holder -> !(holder.value() instanceof MiniBlock))
                 .filter(holder -> ModBlocks.SLEEPING_BAGS.values().stream().noneMatch(bag -> bag.get() == holder.value()));
     }
 
@@ -77,7 +75,6 @@ public class ModModelProvider extends ModelProvider {
         ModBlocks.SLEEPING_BAGS.values().forEach(bag -> handWritten.add(bag.get().asItem()));
 
         return super.getKnownItems()
-                .filter(holder -> !(holder.value() instanceof BlockItem bi && bi.getBlock() instanceof MiniBlock))
                 .filter(holder -> !handWritten.contains(holder.value()));
     }
 }

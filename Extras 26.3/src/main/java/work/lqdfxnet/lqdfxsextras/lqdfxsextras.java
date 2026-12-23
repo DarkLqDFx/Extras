@@ -26,7 +26,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
 import work.lqdfxnet.lqdfxsextras.block.ModBlockEntities;
 import work.lqdfxnet.lqdfxsextras.block.ModBlocks;
-import work.lqdfxnet.lqdfxsextras.block.mini.MiniBlocks;
 import work.lqdfxnet.lqdfxsextras.creativetab.ModCreativeModeTabs;
 import work.lqdfxnet.lqdfxsextras.item.ModItems;
 import work.lqdfxnet.lqdfxsextras.item.buckets.VillagerBucketData;
@@ -78,7 +77,6 @@ public class lqdfxsextras {
         ModMenuTypes.register(modEventBus);
         ModCustomRecipes.register(modEventBus);
         ModLootModifiers.register(modEventBus);
-        MiniBlocks.register(modEventBus);
 
         VillagerBucketData.DATA_COMPONENTS.register(modEventBus);
         TrowelItemData.DATA_COMPONENTS.register(modEventBus);
