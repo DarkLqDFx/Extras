@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "rotation=0": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k0"
+    },
+    "rotation=1": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k1"
+    },
+    "rotation=2": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k2"
+    },
+    "rotation=3": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k3",
+      "y": 90
+    },
+    "rotation=4": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k0",
+      "y": 90
+    },
+    "rotation=5": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k1",
+      "y": 90
+    },
+    "rotation=6": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k2",
+      "y": 90
+    },
+    "rotation=7": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k3",
+      "y": 180
+    },
+    "rotation=8": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k0",
+      "y": 180
+    },
+    "rotation=9": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k1",
+      "y": 180
+    },
+    "rotation=10": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k2",
+      "y": 180
+    },
+    "rotation=11": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k3",
+      "y": 270
+    },
+    "rotation=12": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k0",
+      "y": 270
+    },
+    "rotation=13": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k1",
+      "y": 270
+    },
+    "rotation=14": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k2",
+      "y": 270
+    },
+    "rotation=15": {
+      "model": "lqdfxsextras:block/mini/b22fdf7720213a0674a77572c6dc7fa6b50cc6e89b9d10486731896e2eee1c9b_k3"
+    }
+  }
+}

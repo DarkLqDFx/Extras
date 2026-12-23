@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:sculk",
+  "result": {
+    "id": "lqdfxsextras:mini_sculk",
+    "count": 8
+  }
+}

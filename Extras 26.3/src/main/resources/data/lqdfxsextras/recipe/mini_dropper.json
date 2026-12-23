@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:dropper",
+  "result": {
+    "id": "lqdfxsextras:mini_dropper",
+    "count": 8
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:nether_gold_ore",
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "minecraft:netherrack"
+    },
+    {
+      "id": "lqdfxsextras:gold_dust",
+      "min": 4,
+      "max": 10
+    },
+    {
+      "id": "lqdfxsextras:gold_dust",
+      "min": 1,
+      "max": 4,
+      "chance": 0.10
+    }
+  ]
+}

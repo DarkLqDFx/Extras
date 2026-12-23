@@ -1,0 +1,7 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": "minecraft:acacia_log",
+  "result": {
+    "id": "minecraft:stripped_acacia_log"
+  }
+}

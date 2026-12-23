@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "lqdfxsextras:block/filtered_hopper"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "lqdfxsextras:block/filtered_hopper_output"
+      }
+    ]
+  }
+}

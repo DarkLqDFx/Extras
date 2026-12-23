@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:purple_wool",
+  "result": {
+    "id": "lqdfxsextras:mini_purple_wool",
+    "count": 8
+  }
+}

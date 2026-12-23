@@ -1,0 +1,7 @@
+{
+  "parent": "lqdfxsextras:block/template_ores",
+  "textures": {
+    "all": "minecraft:block/stone",
+    "ore": "lqdfxsextras:block/ore_overlay/copper_ore"
+  }
+}

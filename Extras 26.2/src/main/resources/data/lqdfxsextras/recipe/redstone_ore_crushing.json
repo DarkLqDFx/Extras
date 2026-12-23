@@ -1,0 +1,26 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:redstone_ore",
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "min": 1
+    },
+    {
+      "id": "minecraft:redstone",
+      "min": 8,
+      "max": 10
+    },
+    {
+      "id": "minecraft:redstone",
+      "min": 2,
+      "max": 6,
+      "chance": 0.15
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.10
+    }
+  ]
+}

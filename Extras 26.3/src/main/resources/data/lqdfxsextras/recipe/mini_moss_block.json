@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:moss_block",
+  "result": {
+    "id": "lqdfxsextras:mini_moss_block",
+    "count": 8
+  }
+}

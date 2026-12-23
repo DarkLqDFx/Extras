@@ -1,0 +1,53 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "lqdfxsextras:block/filtered_hopper"
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/filtered_hopper_output"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/filtered_hopper_output",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/filtered_hopper_output",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/filtered_hopper_output",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/filtered_hopper_output",
+        "x": 90
+      }
+    }
+  ]
+}

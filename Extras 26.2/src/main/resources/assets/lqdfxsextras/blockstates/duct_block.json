@@ -1,0 +1,629 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_block"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_block",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_block",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_block",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "up"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_block",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "down"
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_block",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "north": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_connector"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "north"
+          },
+          {
+            "north": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_output_plain"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "up"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "north": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "up"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "north": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm_plain"
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "east": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_connector",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "east"
+          },
+          {
+            "east": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_output_plain",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "up"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "east": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "up"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "east": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm_plain",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "south": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_connector",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "south"
+          },
+          {
+            "south": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_output_plain",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "up"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "south": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "up"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "south": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm_plain",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "west": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_connector",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "west"
+          },
+          {
+            "west": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_output_plain",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "up"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "west": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "up"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "west": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm_plain",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "up"
+          },
+          {
+            "up": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_connector",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "up"
+          },
+          {
+            "up": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_output_plain",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "up": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "down"
+              }
+            ]
+          },
+          {
+            "up": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm_plain",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "down"
+          },
+          {
+            "down": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_connector",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "facing": "down"
+          },
+          {
+            "down": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_output_plain",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "up"
+              }
+            ]
+          },
+          {
+            "down": "collar"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "AND": [
+          {
+            "OR": [
+              {
+                "facing": "north"
+              },
+              {
+                "facing": "east"
+              },
+              {
+                "facing": "south"
+              },
+              {
+                "facing": "west"
+              },
+              {
+                "facing": "up"
+              }
+            ]
+          },
+          {
+            "down": "plain"
+          }
+        ]
+      },
+      "apply": {
+        "model": "lqdfxsextras:block/duct_arm_plain",
+        "x": 90
+      }
+    }
+  ]
+}

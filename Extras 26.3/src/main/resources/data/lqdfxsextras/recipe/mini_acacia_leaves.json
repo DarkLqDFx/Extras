@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:acacia_leaves",
+  "result": {
+    "id": "lqdfxsextras:mini_acacia_leaves",
+    "count": 8
+  }
+}

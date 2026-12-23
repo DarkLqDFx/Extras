@@ -1,0 +1,13 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": [
+    "minecraft:crimson_stem",
+    "minecraft:crimson_hyphae",
+    "minecraft:stripped_crimson_stem",
+    "minecraft:stripped_crimson_hyphae"
+  ],
+  "result": {
+    "count": 12,
+    "id": "minecraft:crimson_slab"
+  }
+}

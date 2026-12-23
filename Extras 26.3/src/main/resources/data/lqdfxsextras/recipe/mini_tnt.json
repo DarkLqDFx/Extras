@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:tnt",
+  "result": {
+    "id": "lqdfxsextras:mini_tnt",
+    "count": 8
+  }
+}

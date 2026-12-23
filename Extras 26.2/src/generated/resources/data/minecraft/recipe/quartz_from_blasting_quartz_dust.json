@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.02,
+  "group": "quartz",
+  "ingredient": "lqdfxsextras:quartz_dust",
+  "result": {
+    "id": "minecraft:quartz"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:poplar_log",
+  "result": {
+    "id": "lqdfxsextras:mini_poplar_log_horizontal",
+    "count": 8
+  }
+}

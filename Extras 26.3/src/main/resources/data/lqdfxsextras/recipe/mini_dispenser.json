@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:dispenser",
+  "result": {
+    "id": "lqdfxsextras:mini_dispenser",
+    "count": 8
+  }
+}

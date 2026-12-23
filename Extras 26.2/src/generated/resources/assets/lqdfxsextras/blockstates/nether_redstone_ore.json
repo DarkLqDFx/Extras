@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "lqdfxsextras:block/nether_redstone_ore"
+    },
+    "lit=true": {
+      "model": "lqdfxsextras:block/nether_redstone_ore_on"
+    }
+  }
+}

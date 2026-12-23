@@ -1,0 +1,55 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"texture_size": [32, 32],
+	"textures": {
+		"particle": "lqdfxsextras:item/sleepingbags/red_sleepingbag_item",
+		"color": "lqdfxsextras:item/sleepingbags/red_sleepingbag_item"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 5],
+			"to": [16, 6, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 5]},
+			"faces": {
+				"north": {"uv": [0, 0, 8, 3], "texture": "#color"},
+				"east": {"uv": [8, 3, 11, 6], "texture": "#color"},
+				"south": {"uv": [0, 3, 8, 6], "texture": "#color"},
+				"west": {"uv": [8, 6, 11, 9], "texture": "#color"},
+				"up": {"uv": [0, 6, 8, 9], "texture": "#color"},
+				"down": {"uv": [8, 0, 16, 3], "texture": "#color"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [0, 0, 90],
+			"translation": [-2.5, -2, -1.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [0, 0, 90],
+			"translation": [-2.5, -2, -1.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 0, 90],
+			"translation": [-2.5, -2, -1.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 0, 90],
+			"translation": [-2.5, -2, -1.5],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"ground": {
+			"translation": [0, 4, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"gui": {
+			"rotation": [30, -135, 0],
+			"translation": [0, 2, 0],
+			"scale": [0.825, 0.825, 0.825]
+		}
+	}
+}

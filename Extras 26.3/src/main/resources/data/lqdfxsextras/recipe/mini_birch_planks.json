@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:birch_planks",
+  "result": {
+    "id": "lqdfxsextras:mini_birch_planks",
+    "count": 8
+  }
+}

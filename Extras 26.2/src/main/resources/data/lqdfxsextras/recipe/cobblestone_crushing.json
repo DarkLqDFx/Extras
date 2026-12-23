@@ -1,0 +1,46 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": [
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone"
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "min": 1
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.15
+    },
+    {
+      "id": "minecraft:diamond",
+      "chance": 0.01
+    },
+    {
+      "id": "lqdfxsextras:iron_dust",
+      "chance": 0.5
+    },
+    {
+      "id": "lqdfxsextras:copper_dust",
+      "chance": 0.05
+    },
+    {
+      "id": "lqdfxsextras:emerald_dust",
+      "chance": 0.05
+    },
+    {
+      "id": "lqdfxsextras:gold_dust",
+      "chance": 0.05
+    },
+    {
+      "id": "lqdfxsextras:lapis_lazuli_dust",
+      "chance": 0.05
+    },
+    {
+      "id": "lqdfxsextras:quartz_dust",
+      "chance": 0.05
+    }
+  ]
+}

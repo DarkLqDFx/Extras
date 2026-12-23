@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "emerald",
+  "ingredient": "lqdfxsextras:emerald_dust",
+  "result": {
+    "id": "minecraft:emerald"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "lqdfxsextras:yellow_sleeping_bag",
+            "state": {
+              "part": "head"
+            }
+          },
+          "name": "lqdfxsextras:yellow_sleeping_bag"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "lqdfxsextras:blocks/yellow_sleeping_bag"
+}

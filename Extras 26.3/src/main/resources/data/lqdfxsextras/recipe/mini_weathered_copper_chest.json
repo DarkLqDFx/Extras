@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:weathered_copper_chest",
+  "result": {
+    "id": "lqdfxsextras:mini_weathered_copper_chest",
+    "count": 8
+  }
+}

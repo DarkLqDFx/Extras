@@ -1,0 +1,12 @@
+{
+  "type": "lqdfxsextras:wither_fragment",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:entities/wither_skeleton"
+    },
+    {
+      "condition": "minecraft:killed_by_player"
+    }
+  ]
+}

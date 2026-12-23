@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "sleeping_bag",
+  "key": {
+    "w": "minecraft:purple_wool"
+  },
+  "pattern": [
+    "w",
+    "w",
+    "w"
+  ],
+  "result": {
+    "id": "lqdfxsextras:purple_sleeping_bag"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:bee_nest",
+  "result": {
+    "id": "lqdfxsextras:mini_bee_nest",
+    "count": 8
+  }
+}

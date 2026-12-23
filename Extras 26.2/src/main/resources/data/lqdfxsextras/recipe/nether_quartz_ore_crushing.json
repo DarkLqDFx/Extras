@@ -1,0 +1,18 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "nether_quartz_ore",
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "minecraft:netherrack"
+    },
+    {
+      "id": "lqdfxsextras:quartz_dust",
+      "min": 2
+    },
+    {
+      "id": "lqdfxsextras:quartz_dust",
+      "chance": 0.15
+    }
+  ]
+}

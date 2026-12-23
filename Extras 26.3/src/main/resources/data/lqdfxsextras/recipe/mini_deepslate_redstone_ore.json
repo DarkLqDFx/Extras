@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:deepslate_redstone_ore",
+  "result": {
+    "id": "lqdfxsextras:mini_deepslate_redstone_ore",
+    "count": 8
+  }
+}

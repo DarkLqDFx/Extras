@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "c": "minecraft:comparator",
+    "g": "minecraft:glass",
+    "i": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " g ",
+    "ici",
+    " i "
+  ],
+  "result": {
+    "id": "lqdfxsextras:filtered_hopper"
+  }
+}

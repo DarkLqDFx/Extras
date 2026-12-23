@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:carved_pumpkin",
+  "result": {
+    "id": "lqdfxsextras:mini_carved_pumpkin",
+    "count": 8
+  }
+}

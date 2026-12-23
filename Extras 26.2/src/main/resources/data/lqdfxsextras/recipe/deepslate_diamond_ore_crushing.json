@@ -1,0 +1,23 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:deepslate_diamond_ore",
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "min": 1
+    },
+    {
+      "id": "lqdfxsextras:diamond_dust",
+      "min": 3
+    },
+    {
+      "id": "lqdfxsextras:diamond_dust",
+      "chance": 0.10
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.10
+    }
+  ]
+}

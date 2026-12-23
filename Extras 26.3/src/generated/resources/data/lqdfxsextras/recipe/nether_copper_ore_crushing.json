@@ -1,0 +1,20 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "lqdfxsextras:nether_copper_ore",
+  "results": [
+    {
+      "id": "minecraft:netherrack",
+      "max": 1
+    },
+    {
+      "id": "minecraft:copper_nugget",
+      "max": 12,
+      "min": 4
+    },
+    {
+      "chance": 0.15,
+      "id": "minecraft:copper_nugget",
+      "max": 7
+    }
+  ]
+}

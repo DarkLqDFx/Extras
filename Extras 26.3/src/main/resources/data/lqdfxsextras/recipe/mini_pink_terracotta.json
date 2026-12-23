@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:pink_terracotta",
+  "result": {
+    "id": "lqdfxsextras:mini_pink_terracotta",
+    "count": 8
+  }
+}

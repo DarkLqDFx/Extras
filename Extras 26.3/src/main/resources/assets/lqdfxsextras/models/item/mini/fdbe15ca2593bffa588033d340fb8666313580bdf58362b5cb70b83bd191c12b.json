@@ -1,0 +1,6 @@
+{
+  "parent": "lqdfxsextras:item/mini_template",
+  "textures": {
+    "skin": "lqdfxsextras:block/mini/fdbe15ca2593bffa588033d340fb8666313580bdf58362b5cb70b83bd191c12b"
+  }
+}

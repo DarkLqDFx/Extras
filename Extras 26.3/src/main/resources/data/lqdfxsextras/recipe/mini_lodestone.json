@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:lodestone",
+  "result": {
+    "id": "lqdfxsextras:mini_lodestone",
+    "count": 8
+  }
+}

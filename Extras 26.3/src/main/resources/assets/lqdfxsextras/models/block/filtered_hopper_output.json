@@ -1,0 +1,101 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"2": "lqdfxsextras:block/ducts/filter_link",
+		"connector": "lqdfxsextras:block/ducts/connector_plate",
+		"particle": "lqdfxsextras:block/ducts/duct_cube",
+		"cube": "lqdfxsextras:block/ducts/duct_cube"
+	},
+	"display": {
+		"gui": {
+			"rotation": [30, 225, 0],
+			"translation": [0, 0, 0],
+			"scale": [0.825, 0.825, 0.825]
+		},
+		"ground": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 3, 0],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"fixed": {
+			"rotation": [0, 0, 0],
+			"translation": [0, 0, 0],
+			"scale": [0.75, 0.75, 0.75]
+		},
+		"on_shelf": {
+			"rotation": [0, 180, 0],
+			"translation": [0, 0, 0],
+			"scale": [1.5, 1.5, 1.5]
+		},
+		"thirdperson_righthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 0],
+			"scale": [0.5625, 0.5625, 0.5625]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 45, 0],
+			"translation": [0, 0, 0],
+			"scale": [0.6, 0.6, 0.6]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 225, 0],
+			"translation": [0, 0, 0],
+			"scale": [0.6, 0.6, 0.6]
+		}
+	},
+	"elements": [
+		{
+			"from": [6, 6, 1],
+			"to": [10, 10, 5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 6, 2]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#cube"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#connector"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#cube"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#cube"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#cube"}
+			}
+		},
+		{
+			"from": [5, 5, 0.5],
+			"to": [11, 11, 1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 5, 0.5]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#connector"},
+				"east": {"uv": [0, 0, 0.5, 16], "texture": "#connector"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#connector"},
+				"west": {"uv": [0, 0, 0.5, 16], "texture": "#connector"},
+				"up": {"uv": [0, 0, 16, 0.5], "texture": "#connector"},
+				"down": {"uv": [0, 0, 16, 0.5], "texture": "#connector"}
+			}
+		},
+		{
+			"from": [6, 6, 5],
+			"to": [10, 10, 6],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 5, 5]},
+			"faces": {
+				"east": {"uv": [16, 0, 0, 4], "rotation": 90, "texture": "#2"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#connector"},
+				"west": {"uv": [0, 4, 16, 8], "rotation": 90, "texture": "#2"},
+				"up": {"uv": [0, 8, 16, 12], "texture": "#2"},
+				"down": {"uv": [0, 12, 16, 16], "texture": "#2"}
+			}
+		},
+		{
+			"from": [4, 4, 0],
+			"to": [12, 12, 0.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4, 4, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#connector"},
+				"east": {"uv": [0, 0, 0.5, 16], "texture": "#connector"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#connector"},
+				"west": {"uv": [0, 0, 0.5, 16], "texture": "#connector"},
+				"up": {"uv": [0, 0, 16, 0.5], "texture": "#connector"},
+				"down": {"uv": [0, 0, 16, 0.5], "texture": "#connector"}
+			}
+		}
+	]
+}

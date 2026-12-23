@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:pearlescent_froglight",
+  "result": {
+    "id": "lqdfxsextras:mini_pearlescent_froglight",
+    "count": 8
+  }
+}

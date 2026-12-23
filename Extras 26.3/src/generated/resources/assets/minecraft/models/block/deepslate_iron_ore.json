@@ -1,0 +1,7 @@
+{
+  "parent": "lqdfxsextras:block/template_ores",
+  "textures": {
+    "all": "minecraft:block/deepslate",
+    "ore": "lqdfxsextras:block/ore_overlay/iron_ore"
+  }
+}

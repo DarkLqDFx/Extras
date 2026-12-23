@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:birch_log",
+  "result": {
+    "id": "lqdfxsextras:mini_birch_log_horizontal",
+    "count": 8
+  }
+}

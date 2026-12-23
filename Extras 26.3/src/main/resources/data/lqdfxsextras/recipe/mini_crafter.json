@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:crafter",
+  "result": {
+    "id": "lqdfxsextras:mini_crafter",
+    "count": 8
+  }
+}

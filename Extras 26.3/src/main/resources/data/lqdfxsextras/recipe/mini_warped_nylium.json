@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:warped_nylium",
+  "result": {
+    "id": "lqdfxsextras:mini_warped_nylium",
+    "count": 8
+  }
+}

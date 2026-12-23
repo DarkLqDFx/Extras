@@ -1,0 +1,7 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": "minecraft:bamboo_planks",
+  "result": {
+    "id": "minecraft:bamboo_fence_gate"
+  }
+}

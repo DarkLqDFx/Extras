@@ -1,0 +1,14 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:gravel",
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "minecraft:sand"
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.10
+    }
+  ]
+}

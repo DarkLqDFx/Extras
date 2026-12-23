@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:wet_sponge",
+  "result": {
+    "id": "lqdfxsextras:mini_wet_sponge",
+    "count": 8
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:deepslate_lapis_ore",
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "min": 1
+    },
+    {
+      "id": "lqdfxsextras:lapis_lazuli_dust",
+      "min": 10,
+      "max": 14
+    },
+    {
+      "id": "lqdfxsextras:lapis_lazuli_dust",
+      "min": 1,
+      "max": 4,
+      "chance": 0.10
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.10
+    }
+  ]
+}

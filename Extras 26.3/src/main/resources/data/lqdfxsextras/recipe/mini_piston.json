@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:piston",
+  "result": {
+    "id": "lqdfxsextras:mini_piston",
+    "count": 8
+  }
+}

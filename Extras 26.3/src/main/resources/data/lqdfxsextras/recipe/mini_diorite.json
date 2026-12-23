@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:diorite",
+  "result": {
+    "id": "lqdfxsextras:mini_diorite",
+    "count": 8
+  }
+}

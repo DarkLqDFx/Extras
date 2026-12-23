@@ -1,0 +1,7 @@
+{
+  "parent": "lqdfxsextras:item/sleepingbag_item",
+  "textures": {
+    "color": "lqdfxsextras:item/sleepingbags/lime_sleepingbag_item",
+    "particle": "lqdfxsextras:item/sleepingbags/lime_sleepingbag_item"
+  }
+}

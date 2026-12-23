@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:smooth_basalt",
+  "result": {
+    "id": "lqdfxsextras:mini_smooth_basalt",
+    "count": 8
+  }
+}

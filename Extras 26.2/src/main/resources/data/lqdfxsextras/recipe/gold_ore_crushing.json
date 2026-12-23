@@ -1,0 +1,22 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:gold_ore",
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "minecraft:gravel"
+    },
+    {
+      "id": "lqdfxsextras:gold_dust",
+      "min": 2
+    },
+    {
+      "id": "lqdfxsextras:gold_dust",
+      "chance": 0.15
+    },
+    {
+      "id": "minecraft:flint",
+      "chance": 0.10
+    }
+  ]
+}

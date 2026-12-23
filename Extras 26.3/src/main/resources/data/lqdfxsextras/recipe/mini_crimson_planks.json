@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:crimson_planks",
+  "result": {
+    "id": "lqdfxsextras:mini_crimson_planks",
+    "count": 8
+  }
+}

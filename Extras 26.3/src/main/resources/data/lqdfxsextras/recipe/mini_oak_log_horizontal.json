@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:oak_log",
+  "result": {
+    "id": "lqdfxsextras:mini_oak_log_horizontal",
+    "count": 8
+  }
+}

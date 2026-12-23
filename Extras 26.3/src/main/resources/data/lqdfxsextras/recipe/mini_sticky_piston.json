@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:sticky_piston",
+  "result": {
+    "id": "lqdfxsextras:mini_sticky_piston",
+    "count": 8
+  }
+}

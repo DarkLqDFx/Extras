@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:cyan_terracotta",
+  "result": {
+    "id": "lqdfxsextras:mini_cyan_terracotta",
+    "count": 8
+  }
+}

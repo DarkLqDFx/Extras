@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:redstone_block",
+  "result": {
+    "id": "lqdfxsextras:mini_redstone_block",
+    "count": 8
+  }
+}
