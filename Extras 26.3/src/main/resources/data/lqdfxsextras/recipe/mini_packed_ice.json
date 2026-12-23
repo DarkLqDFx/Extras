@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:packed_ice",
-  "result": {
-    "id": "lqdfxsextras:mini_packed_ice",
-    "count": 8
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:oxidized_copper_bulb",
-  "result": {
-    "id": "lqdfxsextras:mini_oxidized_copper_bulb_lit",
-    "count": 8
-  }
-}

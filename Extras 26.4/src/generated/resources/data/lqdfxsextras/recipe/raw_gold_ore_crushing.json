@@ -1,0 +1,16 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:raw_gold",
+  "results": [
+    {
+      "id": "lqdfxsextras:gold_dust",
+      "max": 2,
+      "min": 2
+    },
+    {
+      "chance": 0.2,
+      "id": "lqdfxsextras:gold_dust",
+      "max": 1
+    }
+  ]
+}

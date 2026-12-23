@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cobblestone",
-  "result": {
-    "id": "lqdfxsextras:mini_cobblestone",
-    "count": 8
-  }
-}

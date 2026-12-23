@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "lqdfxsextras:block/grass_carpet",
+    "tints": [
+      { "type": "minecraft:grass", "temperature": 0.5, "downfall": 1.0 }
+    ]
+  }
+}

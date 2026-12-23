@@ -1,0 +1,7 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": "minecraft:poplar_log",
+  "result": {
+    "id": "minecraft:stripped_poplar_log"
+  }
+}

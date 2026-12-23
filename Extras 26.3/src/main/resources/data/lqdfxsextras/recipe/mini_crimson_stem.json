@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:crimson_stem",
-  "result": {
-    "id": "lqdfxsextras:mini_crimson_stem",
-    "count": 8
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:red_mushroom_block",
-  "result": {
-    "id": "lqdfxsextras:mini_red_mushroom_block",
-    "count": 8
-  }
-}

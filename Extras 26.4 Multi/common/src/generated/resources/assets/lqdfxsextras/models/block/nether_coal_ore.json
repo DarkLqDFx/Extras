@@ -1,0 +1,7 @@
+{
+  "parent": "lqdfxsextras:block/template_ores",
+  "textures": {
+    "all": "minecraft:block/netherrack",
+    "ore": "lqdfxsextras:block/ore_overlay/coal_ore"
+  }
+}

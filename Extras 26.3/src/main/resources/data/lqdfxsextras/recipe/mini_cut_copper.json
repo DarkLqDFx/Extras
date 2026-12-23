@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cut_copper",
-  "result": {
-    "id": "lqdfxsextras:mini_cut_copper",
-    "count": 8
-  }
-}

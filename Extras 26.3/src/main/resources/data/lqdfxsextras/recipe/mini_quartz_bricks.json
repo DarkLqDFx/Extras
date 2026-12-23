@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:quartz_bricks",
-  "result": {
-    "id": "lqdfxsextras:mini_quartz_bricks",
-    "count": 8
-  }
-}

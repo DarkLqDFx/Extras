@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:red_wool",
-  "result": {
-    "id": "lqdfxsextras:mini_red_wool",
-    "count": 8
-  }
-}

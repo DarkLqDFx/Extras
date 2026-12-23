@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:ochre_froglight",
-  "result": {
-    "id": "lqdfxsextras:mini_ochre_froglight",
-    "count": 8
-  }
-}

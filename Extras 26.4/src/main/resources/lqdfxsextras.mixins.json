@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "work.lqdfxnet.extras.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [],
+  "client": [
+    "AbstractSoundInstanceAccessor",
+    "MinecartSoundInstanceMixin",
+    "RidingEntitySoundInstanceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

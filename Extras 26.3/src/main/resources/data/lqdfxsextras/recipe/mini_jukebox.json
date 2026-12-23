@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:jukebox",
-  "result": {
-    "id": "lqdfxsextras:mini_jukebox",
-    "count": 8
-  }
-}

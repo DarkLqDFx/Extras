@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cherry_log",
-  "result": {
-    "id": "lqdfxsextras:mini_cherry_log_horizontal",
-    "count": 8
-  }
-}

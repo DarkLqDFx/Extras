@@ -1,0 +1,47 @@
+{
+  "format_version": "26.3",
+  "credit": "Made with Blockbench",
+  "parent": "block/block",
+  "textures": {
+    "particle": "block/oak_shelf",
+    "tabletop": "block/stonecutter_bottom",
+    "saw": "block/stonecutter_saw",
+    "tablebase": "block/oak_shelf"
+  },
+  "elements": [
+    {
+      "name": "sawBlade",
+      "from": [1, 9, 8],
+      "to": [15, 16, 8],
+      "faces": {
+        "north": {"uv": [1, 9, 15, 16], "texture": "#saw", "tintindex": 0},
+        "south": {"uv": [15, 9, 1, 16], "texture": "#saw", "tintindex": 0}
+      }
+    },
+    {
+      "name": "tabletop",
+      "from": [0, 8, 0],
+      "to": [16, 9, 16],
+      "rotation": {"angle": 0, "axis": "y", "origin": [0, 7, 3]},
+      "faces": {
+        "north": {"uv": [0, 0, 16, 1], "texture": "#tabletop"},
+        "east": {"uv": [0, 0, 16, 1], "texture": "#tabletop"},
+        "south": {"uv": [0, 0, 16, 1], "texture": "#tabletop"},
+        "west": {"uv": [0, 0, 16, 1], "texture": "#tabletop"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#tabletop"}
+      }
+    },
+    {
+      "name": "tablebase",
+      "from": [0, 0, 0],
+      "to": [16, 8, 16],
+      "faces": {
+        "north": {"uv": [0, 1.5, 8, 6.5], "texture": "#tablebase"},
+        "east": {"uv": [8, 1.5, 16, 6.5], "texture": "#tablebase"},
+        "south": {"uv": [0, 1.5, 8, 6.5], "texture": "#tablebase"},
+        "west": {"uv": [8, 1.5, 16, 6.5], "texture": "#tablebase"},
+        "down": {"uv": [8, 0, 16, 8], "texture": "#tablebase"}
+      }
+    }
+  ]
+}

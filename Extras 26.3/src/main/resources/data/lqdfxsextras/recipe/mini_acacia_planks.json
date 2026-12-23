@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:acacia_planks",
-  "result": {
-    "id": "lqdfxsextras:mini_acacia_planks",
-    "count": 8
-  }
-}

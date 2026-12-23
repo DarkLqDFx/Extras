@@ -1,0 +1,20 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "lqdfxsextras:granite_quartz_ore",
+  "results": [
+    {
+      "id": "minecraft:diorite",
+      "max": 1
+    },
+    {
+      "id": "minecraft:quartz",
+      "max": 2,
+      "min": 2
+    },
+    {
+      "chance": 0.15,
+      "id": "minecraft:quartz",
+      "max": 1
+    }
+  ]
+}

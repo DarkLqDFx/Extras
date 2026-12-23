@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:black_concrete",
-  "result": {
-    "id": "lqdfxsextras:mini_black_concrete",
-    "count": 8
-  }
-}

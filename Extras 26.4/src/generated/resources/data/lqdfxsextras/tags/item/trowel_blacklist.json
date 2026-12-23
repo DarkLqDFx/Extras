@@ -1,0 +1,20 @@
+{
+  "values": [
+    "#c:seeds",
+    "#lqdfxsextras:candles",
+    "minecraft:redstone",
+    "minecraft:string",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:sweet_berries",
+    "minecraft:cocoa_beans",
+    "minecraft:nether_wart",
+    "minecraft:torch",
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "minecraft:rail",
+    "minecraft:activator_rail",
+    "minecraft:detector_rail",
+    "minecraft:powered_rail"
+  ]
+}

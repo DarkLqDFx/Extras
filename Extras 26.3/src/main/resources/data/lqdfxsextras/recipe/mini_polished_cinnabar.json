@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:polished_cinnabar",
-  "result": {
-    "id": "lqdfxsextras:mini_polished_cinnabar",
-    "count": 8
-  }
-}

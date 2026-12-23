@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:deepslate_diamond_ore",
-  "result": {
-    "id": "lqdfxsextras:mini_deepslate_diamond_ore",
-    "count": 8
-  }
-}

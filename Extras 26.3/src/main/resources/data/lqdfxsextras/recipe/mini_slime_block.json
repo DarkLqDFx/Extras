@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:slime_block",
-  "result": {
-    "id": "lqdfxsextras:mini_slime_block",
-    "count": 8
-  }
-}

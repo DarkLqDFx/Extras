@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:mycelium",
-  "result": {
-    "id": "lqdfxsextras:mini_mycelium",
-    "count": 8
-  }
-}

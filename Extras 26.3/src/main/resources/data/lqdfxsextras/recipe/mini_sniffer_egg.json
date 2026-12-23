@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sniffer_egg",
-  "result": {
-    "id": "lqdfxsextras:mini_sniffer_egg",
-    "count": 8
-  }
-}

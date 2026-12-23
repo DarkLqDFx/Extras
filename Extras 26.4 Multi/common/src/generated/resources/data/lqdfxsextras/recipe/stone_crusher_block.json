@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:grindstone",
+    "c": "minecraft:cobblestone",
+    "f": "#c:fences/wooden"
+  },
+  "pattern": [
+    " f ",
+    "cGc",
+    "ccc"
+  ],
+  "result": {
+    "id": "lqdfxsextras:stone_crusher_block"
+  }
+}

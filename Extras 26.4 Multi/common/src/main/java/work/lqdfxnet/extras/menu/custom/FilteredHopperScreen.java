@@ -1,0 +1,29 @@
+package work.lqdfxnet.extras.menu.custom;
+
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Inventory;
+import org.jspecify.annotations.NonNull;
+import work.lqdfxnet.extras.Lqdfxsextras;
+
+public class FilteredHopperScreen extends AbstractContainerScreen<FilteredHopperMenu> {
+
+    private static final Identifier TEXTURE =
+            Lqdfxsextras.id("textures/gui/filteredhopper/filtered_hopper_1_slot.png");
+
+    public FilteredHopperScreen(FilteredHopperMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, 176, 133);
+        this.inventoryLabelY = this.imageHeight - 94;
+    }
+
+    @Override
+    public void extractBackground(@NonNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        int x = (this.width - this.imageWidth) / 2;
+        int y = (this.height - this.imageHeight) / 2;
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+    }
+}

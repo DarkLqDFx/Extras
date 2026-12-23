@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:dirt",
-  "result": {
-    "id": "lqdfxsextras:mini_dirt",
-    "count": 8
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:shulker_box",
-  "result": {
-    "id": "lqdfxsextras:mini_shulker_box",
-    "count": 8
-  }
-}

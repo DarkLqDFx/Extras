@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:gilded_blackstone",
-  "result": {
-    "id": "lqdfxsextras:mini_gilded_blackstone",
-    "count": 8
-  }
-}

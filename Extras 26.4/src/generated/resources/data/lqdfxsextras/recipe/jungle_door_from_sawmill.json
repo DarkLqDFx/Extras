@@ -1,0 +1,7 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": "minecraft:jungle_planks",
+  "result": {
+    "id": "minecraft:jungle_door"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lqdfxsextras:stone_crusher_block"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "lqdfxsextras:blocks/stone_crusher_block"
+}

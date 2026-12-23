@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:hopper",
+    "minecraft:barrel",
+    "minecraft:dropper",
+    "minecraft:dispenser",
+    "lqdfxsextras:duct_block",
+    "minecraft:chest"
+  ]
+}

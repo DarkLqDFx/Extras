@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "p": "#minecraft:planks"
+  },
+  "pattern": [
+    "   ",
+    "ipi",
+    " i "
+  ],
+  "result": {
+    "count": 4,
+    "id": "lqdfxsextras:duct_block"
+  }
+}

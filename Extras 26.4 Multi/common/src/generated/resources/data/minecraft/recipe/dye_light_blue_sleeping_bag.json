@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "sleeping_bag_dye",
+  "ingredients": [
+    "minecraft:light_blue_dye",
+    [
+      "lqdfxsextras:white_sleeping_bag",
+      "lqdfxsextras:orange_sleeping_bag",
+      "lqdfxsextras:magenta_sleeping_bag",
+      "lqdfxsextras:yellow_sleeping_bag",
+      "lqdfxsextras:lime_sleeping_bag",
+      "lqdfxsextras:pink_sleeping_bag",
+      "lqdfxsextras:gray_sleeping_bag",
+      "lqdfxsextras:light_gray_sleeping_bag",
+      "lqdfxsextras:cyan_sleeping_bag",
+      "lqdfxsextras:purple_sleeping_bag",
+      "lqdfxsextras:blue_sleeping_bag",
+      "lqdfxsextras:brown_sleeping_bag",
+      "lqdfxsextras:green_sleeping_bag",
+      "lqdfxsextras:red_sleeping_bag",
+      "lqdfxsextras:black_sleeping_bag"
+    ]
+  ],
+  "result": {
+    "id": "lqdfxsextras:light_blue_sleeping_bag"
+  }
+}

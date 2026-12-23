@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:brown_wool",
-  "result": {
-    "id": "lqdfxsextras:mini_brown_wool",
-    "count": 8
-  }
-}

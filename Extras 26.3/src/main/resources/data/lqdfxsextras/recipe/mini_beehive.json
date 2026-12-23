@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:beehive",
-  "result": {
-    "id": "lqdfxsextras:mini_beehive",
-    "count": 8
-  }
-}

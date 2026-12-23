@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:trapped_chest",
-  "result": {
-    "id": "lqdfxsextras:mini_trapped_chest",
-    "count": 8
-  }
-}

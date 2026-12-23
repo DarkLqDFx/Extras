@@ -1,0 +1,33 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": [
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone"
+  ],
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "max": 1
+    },
+    {
+      "chance": 0.15,
+      "id": "minecraft:flint",
+      "max": 1
+    },
+    {
+      "chance": 0.02,
+      "id": "minecraft:iron_nugget",
+      "max": 1
+    },
+    {
+      "chance": 0.02,
+      "id": "minecraft:copper_nugget",
+      "max": 1
+    },
+    {
+      "chance": 0.02,
+      "id": "minecraft:gold_nugget",
+      "max": 1
+    }
+  ]
+}

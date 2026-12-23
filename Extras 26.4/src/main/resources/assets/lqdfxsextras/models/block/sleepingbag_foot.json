@@ -1,0 +1,21 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"foot": "block/red_bed_foot_up"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 3, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 14]},
+			"faces": {
+				"north": {"uv": [0, 1, 16, 4], "texture": "#foot", "cullface": "north"},
+				"east": {"uv": [0, 1, 16, 4], "texture": "#foot"},
+				"west": {"uv": [0, 1, 16, 4], "texture": "#foot"},
+				"up": {"uv": [0, 16, 16, 0], "texture": "#foot"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#foot"}
+			}
+		}
+	]
+}

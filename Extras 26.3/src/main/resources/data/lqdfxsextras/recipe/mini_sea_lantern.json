@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sea_lantern",
-  "result": {
-    "id": "lqdfxsextras:mini_sea_lantern",
-    "count": 8
-  }
-}

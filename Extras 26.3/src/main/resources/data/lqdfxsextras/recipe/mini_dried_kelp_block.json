@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:dried_kelp_block",
-  "result": {
-    "id": "lqdfxsextras:mini_dried_kelp_block",
-    "count": 8
-  }
-}

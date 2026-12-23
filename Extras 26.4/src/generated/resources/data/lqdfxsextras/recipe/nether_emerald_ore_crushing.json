@@ -1,0 +1,20 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "lqdfxsextras:nether_emerald_ore",
+  "results": [
+    {
+      "id": "minecraft:netherrack",
+      "max": 1
+    },
+    {
+      "id": "minecraft:emerald",
+      "max": 3,
+      "min": 3
+    },
+    {
+      "chance": 0.17,
+      "id": "minecraft:emerald",
+      "max": 1
+    }
+  ]
+}

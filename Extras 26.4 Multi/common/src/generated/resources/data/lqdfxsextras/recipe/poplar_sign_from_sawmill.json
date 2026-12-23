@@ -1,0 +1,7 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": "minecraft:poplar_planks",
+  "result": {
+    "id": "minecraft:poplar_sign"
+  }
+}

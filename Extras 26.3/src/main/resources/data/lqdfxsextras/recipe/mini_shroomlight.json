@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:shroomlight",
-  "result": {
-    "id": "lqdfxsextras:mini_shroomlight",
-    "count": 8
-  }
-}

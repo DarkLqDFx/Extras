@@ -1,0 +1,7 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": "minecraft:dark_oak_planks",
+  "result": {
+    "id": "minecraft:dark_oak_fence_gate"
+  }
+}

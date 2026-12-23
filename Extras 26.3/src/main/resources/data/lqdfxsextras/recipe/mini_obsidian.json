@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:obsidian",
-  "result": {
-    "id": "lqdfxsextras:mini_obsidian",
-    "count": 8
-  }
-}

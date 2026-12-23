@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "lqdfxsextras:magenta_sleeping_bag",
+            "state": {
+              "part": "head"
+            }
+          },
+          "name": "lqdfxsextras:magenta_sleeping_bag"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "lqdfxsextras:blocks/magenta_sleeping_bag"
+}

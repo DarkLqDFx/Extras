@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:brain_coral_block",
-  "result": {
-    "id": "lqdfxsextras:mini_brain_coral",
-    "count": 8
-  }
-}

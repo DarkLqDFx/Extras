@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:target",
-  "result": {
-    "id": "lqdfxsextras:mini_target",
-    "count": 8
-  }
-}

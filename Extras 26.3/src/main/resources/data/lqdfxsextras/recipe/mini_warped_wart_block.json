@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:warped_wart_block",
-  "result": {
-    "id": "lqdfxsextras:mini_warped_wart_block",
-    "count": 8
-  }
-}

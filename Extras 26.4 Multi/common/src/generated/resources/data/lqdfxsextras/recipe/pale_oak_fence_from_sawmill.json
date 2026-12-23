@@ -1,0 +1,7 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": "minecraft:pale_oak_planks",
+  "result": {
+    "id": "minecraft:pale_oak_fence"
+  }
+}

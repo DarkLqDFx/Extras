@@ -1,0 +1,20 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "lqdfxsextras:nether_diamond_ore",
+  "results": [
+    {
+      "id": "minecraft:netherrack",
+      "max": 1
+    },
+    {
+      "id": "minecraft:diamond",
+      "max": 2,
+      "min": 2
+    },
+    {
+      "chance": 0.12,
+      "id": "minecraft:diamond",
+      "max": 1
+    }
+  ]
+}

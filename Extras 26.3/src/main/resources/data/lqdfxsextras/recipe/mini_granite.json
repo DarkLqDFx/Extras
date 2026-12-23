@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:granite",
-  "result": {
-    "id": "lqdfxsextras:mini_granite",
-    "count": 8
-  }
-}

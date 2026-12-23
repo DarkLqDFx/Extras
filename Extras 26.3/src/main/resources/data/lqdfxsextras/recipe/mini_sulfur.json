@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:sulfur",
-  "result": {
-    "id": "lqdfxsextras:mini_sulfur",
-    "count": 8
-  }
-}

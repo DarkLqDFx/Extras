@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "f": "lqdfxsextras:wither_skeleton_fragmented_skull"
+  },
+  "pattern": [
+    "fff",
+    "fff",
+    "fff"
+  ],
+  "result": {
+    "id": "minecraft:wither_skeleton_skull"
+  }
+}

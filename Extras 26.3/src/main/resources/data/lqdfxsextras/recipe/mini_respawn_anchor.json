@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:respawn_anchor",
-  "result": {
-    "id": "lqdfxsextras:mini_respawn_anchor",
-    "count": 8
-  }
-}

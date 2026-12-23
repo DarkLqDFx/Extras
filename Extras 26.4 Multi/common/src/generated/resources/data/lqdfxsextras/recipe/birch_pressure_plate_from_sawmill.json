@@ -1,0 +1,7 @@
+{
+  "type": "lqdfxsextras:sawing",
+  "ingredient": "minecraft:birch_planks",
+  "result": {
+    "id": "minecraft:birch_pressure_plate"
+  }
+}

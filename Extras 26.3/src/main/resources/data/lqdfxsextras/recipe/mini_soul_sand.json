@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:soul_sand",
-  "result": {
-    "id": "lqdfxsextras:mini_soul_sand",
-    "count": 8
-  }
-}

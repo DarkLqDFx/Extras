@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:fletching_table",
-  "result": {
-    "id": "lqdfxsextras:mini_fletching_table",
-    "count": 8
-  }
-}

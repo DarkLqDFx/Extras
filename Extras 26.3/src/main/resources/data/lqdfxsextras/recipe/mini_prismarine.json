@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:prismarine",
-  "result": {
-    "id": "lqdfxsextras:mini_prismarine",
-    "count": 8
-  }
-}

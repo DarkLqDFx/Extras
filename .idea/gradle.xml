@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
@@ -18,6 +19,41 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Extras 26.3" />
+          </set>
+        </option>
+        <option name="resolveExternalAnnotations" value="true" />
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Extras 26.4" />
+        <option name="gradleJvm" value="temurin-25" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Extras 26.4" />
+          </set>
+        </option>
+        <option name="resolveExternalAnnotations" value="true" />
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <compositeConfiguration>
+          <compositeBuild compositeDefinitionSource="SCRIPT">
+            <builds>
+              <build path="$PROJECT_DIR$/Extras 26.4 Multi/build-logic" name="build-logic">
+                <projects>
+                  <project path="$PROJECT_DIR$/Extras 26.4 Multi/build-logic" />
+                </projects>
+              </build>
+            </builds>
+          </compositeBuild>
+        </compositeConfiguration>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Extras 26.4 Multi" />
+        <option name="gradleJvm" value="temurin-25" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Extras 26.4 Multi" />
+            <option value="$PROJECT_DIR$/Extras 26.4 Multi/build-logic" />
+            <option value="$PROJECT_DIR$/Extras 26.4 Multi/common" />
+            <option value="$PROJECT_DIR$/Extras 26.4 Multi/fabric" />
+            <option value="$PROJECT_DIR$/Extras 26.4 Multi/neoforge" />
           </set>
         </option>
         <option name="resolveExternalAnnotations" value="true" />

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:acacia_log",
-  "result": {
-    "id": "lqdfxsextras:mini_acacia_log",
-    "count": 8
-  }
-}

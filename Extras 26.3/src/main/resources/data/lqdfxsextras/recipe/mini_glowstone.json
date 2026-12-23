@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:glowstone",
-  "result": {
-    "id": "lqdfxsextras:mini_glowstone",
-    "count": 8
-  }
-}

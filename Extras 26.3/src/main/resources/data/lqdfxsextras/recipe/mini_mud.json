@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:mud",
-  "result": {
-    "id": "lqdfxsextras:mini_mud",
-    "count": 8
-  }
-}

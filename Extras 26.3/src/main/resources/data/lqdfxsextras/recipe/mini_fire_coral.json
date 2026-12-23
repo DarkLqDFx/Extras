@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:fire_coral_block",
-  "result": {
-    "id": "lqdfxsextras:mini_fire_coral",
-    "count": 8
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:yellow_poplar_leaves",
-  "result": {
-    "id": "lqdfxsextras:mini_yellow_poplar_leaves",
-    "count": 8
-  }
-}

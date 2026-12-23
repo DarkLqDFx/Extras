@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:polished_blackstone_bricks",
-  "result": {
-    "id": "lqdfxsextras:mini_polished_blackstone_bricks",
-    "count": 8
-  }
-}

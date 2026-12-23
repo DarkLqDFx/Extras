@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:iron_block",
-  "result": {
-    "id": "lqdfxsextras:mini_iron_block",
-    "count": 8
-  }
-}

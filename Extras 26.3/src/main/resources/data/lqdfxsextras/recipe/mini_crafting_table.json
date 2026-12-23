@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:crafting_table",
-  "result": {
-    "id": "lqdfxsextras:mini_crafting_table",
-    "count": 8
-  }
-}

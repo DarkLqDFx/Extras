@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:andesite",
-  "result": {
-    "id": "lqdfxsextras:mini_andesite",
-    "count": 8
-  }
-}

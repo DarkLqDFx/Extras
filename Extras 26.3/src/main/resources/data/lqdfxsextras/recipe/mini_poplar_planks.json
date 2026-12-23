@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:poplar_planks",
-  "result": {
-    "id": "lqdfxsextras:mini_poplar_planks",
-    "count": 8
-  }
-}

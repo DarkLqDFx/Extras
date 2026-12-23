@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:stripped_oak_log",
-  "result": {
-    "id": "lqdfxsextras:mini_stripped_oak_log",
-    "count": 8
-  }
-}

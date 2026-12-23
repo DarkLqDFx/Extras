@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:lapis_block",
-  "result": {
-    "id": "lqdfxsextras:mini_lapis_lazuli_block",
-    "count": 8
-  }
-}

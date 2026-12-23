@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.02,
+  "group": "quartz",
+  "ingredient": "lqdfxsextras:quartz_dust",
+  "result": {
+    "id": "minecraft:quartz"
+  }
+}

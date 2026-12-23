@@ -1,0 +1,25 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:lapis_ore",
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "max": 1
+    },
+    {
+      "id": "minecraft:lapis_lazuli",
+      "max": 18,
+      "min": 8
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:lapis_lazuli",
+      "max": 6
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:flint",
+      "max": 1
+    }
+  ]
+}

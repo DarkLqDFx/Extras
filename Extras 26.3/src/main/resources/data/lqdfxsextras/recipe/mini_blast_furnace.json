@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:blast_furnace",
-  "result": {
-    "id": "lqdfxsextras:mini_blast_furnace",
-    "count": 8
-  }
-}

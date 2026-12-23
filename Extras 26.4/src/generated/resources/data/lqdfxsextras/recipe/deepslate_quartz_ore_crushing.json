@@ -1,0 +1,20 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "lqdfxsextras:deepslate_quartz_ore",
+  "results": [
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "max": 1
+    },
+    {
+      "id": "minecraft:quartz",
+      "max": 3,
+      "min": 3
+    },
+    {
+      "chance": 0.17,
+      "id": "minecraft:quartz",
+      "max": 1
+    }
+  ]
+}

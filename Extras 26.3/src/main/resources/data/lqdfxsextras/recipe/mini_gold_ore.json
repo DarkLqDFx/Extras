@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:gold_ore",
-  "result": {
-    "id": "lqdfxsextras:mini_gold_ore",
-    "count": 8
-  }
-}

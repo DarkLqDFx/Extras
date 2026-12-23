@@ -1,0 +1,7 @@
+{
+  "parent": "lqdfxsextras:block/sleepingbag_foot",
+  "textures": {
+    "foot": "minecraft:block/gray_bed_foot_up",
+    "particle": "minecraft:block/gray_bed_foot_up"
+  }
+}

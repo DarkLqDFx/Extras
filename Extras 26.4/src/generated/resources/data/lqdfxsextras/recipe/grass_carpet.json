@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "s": "minecraft:short_grass"
+  },
+  "pattern": [
+    "sss"
+  ],
+  "result": {
+    "id": "lqdfxsextras:grass_carpet"
+  }
+}

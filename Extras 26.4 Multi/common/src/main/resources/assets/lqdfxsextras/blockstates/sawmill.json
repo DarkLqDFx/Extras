@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=east":  { "model": "lqdfxsextras:block/sawmill", "y": 90 },
+    "facing=north": { "model": "lqdfxsextras:block/sawmill" },
+    "facing=south": { "model": "lqdfxsextras:block/sawmill", "y": 180 },
+    "facing=west":  { "model": "lqdfxsextras:block/sawmill", "y": 270 }
+  }
+}

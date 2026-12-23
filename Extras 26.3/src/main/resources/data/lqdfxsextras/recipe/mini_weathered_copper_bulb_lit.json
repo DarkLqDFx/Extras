@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:weathered_copper_bulb",
-  "result": {
-    "id": "lqdfxsextras:mini_weathered_copper_bulb_lit",
-    "count": 8
-  }
-}

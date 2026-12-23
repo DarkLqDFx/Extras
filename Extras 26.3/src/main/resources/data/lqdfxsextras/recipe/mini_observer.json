@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:observer",
-  "result": {
-    "id": "lqdfxsextras:mini_observer",
-    "count": 8
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:gravel",
-  "result": {
-    "id": "lqdfxsextras:mini_gravel",
-    "count": 8
-  }
-}

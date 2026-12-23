@@ -1,0 +1,25 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:deepslate_emerald_ore",
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "max": 1
+    },
+    {
+      "id": "minecraft:emerald",
+      "max": 3,
+      "min": 3
+    },
+    {
+      "chance": 0.15,
+      "id": "minecraft:emerald",
+      "max": 1
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:flint",
+      "max": 1
+    }
+  ]
+}

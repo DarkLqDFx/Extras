@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:exposed_copper_bulb",
-  "result": {
-    "id": "lqdfxsextras:mini_exposed_copper_bulb_lit",
-    "count": 8
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:pink_concrete",
-  "result": {
-    "id": "lqdfxsextras:mini_pink_concrete",
-    "count": 8
-  }
-}

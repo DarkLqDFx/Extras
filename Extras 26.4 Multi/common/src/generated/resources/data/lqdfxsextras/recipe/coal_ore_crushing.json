@@ -1,0 +1,25 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:coal_ore",
+  "results": [
+    {
+      "id": "minecraft:gravel",
+      "max": 1
+    },
+    {
+      "id": "minecraft:coal",
+      "max": 2,
+      "min": 2
+    },
+    {
+      "chance": 0.2,
+      "id": "minecraft:coal",
+      "max": 1
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:flint",
+      "max": 1
+    }
+  ]
+}
