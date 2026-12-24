@@ -1,6 +1,6 @@
-package work.lqdfxnet.lqdfxsextras;
+package work.lqdfxnet.extras;
 
-import work.lqdfxnet.lqdfxsextras.api.InternalMethods;
+import work.lqdfxnet.extras.api.InternalMethods;
 
 public class InternalMethodsImpl implements InternalMethods {
 }

@@ -1,4 +1,4 @@
-package work.lqdfxnet.lqdfxsextras.api;
+package work.lqdfxnet.extras.api;
 
 import java.lang.reflect.InvocationTargetException;
 
@@ -10,7 +10,7 @@ public class LqdfxsextrasAPI {
 
     static {
         try {
-            __internalMethods = (InternalMethods) Class.forName("work.lqdfxnet.lqdfxsextras.InternalMethodsImpl").getConstructor().newInstance();
+            __internalMethods = (InternalMethods) Class.forName("InternalMethodsImpl").getConstructor().newInstance();
         } catch (InstantiationException | IllegalAccessException | InvocationTargetException | NoSuchMethodException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

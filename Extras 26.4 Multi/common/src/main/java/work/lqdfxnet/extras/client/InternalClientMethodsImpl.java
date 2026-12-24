@@ -1,6 +1,6 @@
-package work.lqdfxnet.lqdfxsextras.client;
+package work.lqdfxnet.extras.client;
 
-import work.lqdfxnet.lqdfxsextras.api.client.InternalClientMethods;
+import work.lqdfxnet.extras.api.client.InternalClientMethods;
 
 public class InternalClientMethodsImpl implements InternalClientMethods {
 }
