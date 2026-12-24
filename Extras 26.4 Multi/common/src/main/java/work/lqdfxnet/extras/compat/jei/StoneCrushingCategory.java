@@ -10,10 +10,12 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jspecify.annotations.NonNull;
 import work.lqdfxnet.extras.block.ModBlocks;
+import work.lqdfxnet.extras.recipe.custom.CrushingFortune;
 import work.lqdfxnet.extras.recipe.custom.CrushingResult;
 import work.lqdfxnet.extras.recipe.custom.StoneCrushingRecipe;
 
@@ -29,6 +31,7 @@ import java.util.List;
  *
  * Outputs fill the 4 x 3 grid in the order they're listed in the recipe (max 12, same as the machine).
  * Ranged outputs (min...max) cycle through every count; tooltips show the amount and the chance.
+ * Outputs with Fortune show the Overworld and the Nether amount instead.
  */
 public class StoneCrushingCategory extends AbstractRecipeCategory<RecipeHolder<StoneCrushingRecipe>> {
     private static final int WIDTH = 128;
@@ -70,7 +73,12 @@ public class StoneCrushingCategory extends AbstractRecipeCategory<RecipeHolder<S
                     .setStandardSlotBackground()
                     .addItemStacks(stacksFor(result))
                     .addRichTooltipCallback((slotView, tooltip) -> {
-                        if (result.min() != result.max()) {
+                        if (result.fortune() != CrushingFortune.NONE) {
+                            tooltip.add(fortuneAmount("jei.lqdfxsextras.stone_crushing.fortune", result,
+                                    CrushingFortune.defaultLevel()).withStyle(ChatFormatting.GRAY));
+                            tooltip.add(fortuneAmount("jei.lqdfxsextras.stone_crushing.fortune_nether", result,
+                                    CrushingFortune.netherLevel()).withStyle(ChatFormatting.RED));
+                        } else if (result.min() != result.max()) {
                             tooltip.add(Component.translatable("jei.lqdfxsextras.stone_crushing.amount",
                                     result.min(), result.max()).withStyle(ChatFormatting.GRAY));
                         }
@@ -104,13 +112,20 @@ public class StoneCrushingCategory extends AbstractRecipeCategory<RecipeHolder<S
                 .setColor(TEXT_COLOR);
     }
 
-    /** One stack per possible count (min...max), so a ranged result cycles through every amount it can drop. */
+    /** One stack per possible count (min...max), so a ranged result cycles through every amount it can drop.
+     *  Fortune results cycle through the Overworld amounts; the tooltip has the Nether ones. */
     private static List<ItemStack> stacksFor(CrushingResult result) {
         List<ItemStack> stacks = new ArrayList<>();
-        for (int count = result.min(); count <= result.max(); count++) {
+        for (int count = result.min(); count <= result.maxCount(CrushingFortune.defaultLevel()); count++) {
             stacks.add(new ItemStack(result.item(), count));
         }
         return stacks;
+    }
+
+    /** "Overworld (Fortune I): 1-2" */
+    private static MutableComponent fortuneAmount(String key, CrushingResult result, int fortuneLevel) {
+        return Component.translatable(key, Component.translatable("enchantment.level." + fortuneLevel),
+                result.min(), result.maxCount(fortuneLevel));
     }
 
     /** 0.15 -> "15", 0.025 -> "2.5" */

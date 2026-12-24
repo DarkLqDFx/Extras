@@ -14,6 +14,7 @@ import work.lqdfxnet.extras.block.filteredhopper.FilteredHopperRenderer;
 import work.lqdfxnet.extras.menu.ModMenuTypes;
 import work.lqdfxnet.extras.menu.custom.DuctScreen;
 import work.lqdfxnet.extras.menu.custom.FilteredHopperScreen;
+import work.lqdfxnet.extras.menu.custom.MagnetFilterScreen;
 import work.lqdfxnet.extras.menu.custom.SawmillScreen;
 import work.lqdfxnet.extras.menu.custom.StoneCrusherScreen;
 
@@ -28,6 +29,7 @@ public class LqdfxsextrasClient {
             screens.register("sawmill_menu", ModMenuTypes.SAWMILL_MENU::get, SawmillScreen::new);
             screens.register("filtered_hopper_menu", ModMenuTypes.FILTERED_HOPPER_MENU::get, FilteredHopperScreen::new);
             screens.register("duct_menu", ModMenuTypes.DUCT_MENU::get, DuctScreen::new);
+            screens.register("magnet_filter_menu", ModMenuTypes.MAGNET_FILTER_MENU::get, MagnetFilterScreen::new);
         });
 
         // Draws the filter item spinning inside the Filtered Hopper's glass box
@@ -46,6 +48,8 @@ public class LqdfxsextrasClient {
             }
         }), ModBlocks.GRASS_CARPET));
 
+        MagnetKey.initialize(registrars);
         NameTagRenameClient.initialize();
+        DustTooltips.initialize();
     }
 }

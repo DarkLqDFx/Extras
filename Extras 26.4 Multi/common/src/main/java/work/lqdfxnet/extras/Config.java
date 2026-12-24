@@ -6,6 +6,7 @@ import net.blay09.mods.balm.platform.config.schema.BalmConfigSchema;
 import net.blay09.mods.balm.platform.config.schema.ConfigValidator;
 import net.blay09.mods.balm.platform.config.schema.ConfiguredProperty;
 import net.blay09.mods.balm.platform.config.schema.builder.ConfigCategoryBuilder;
+import net.blay09.mods.balm.platform.config.schema.builder.ConfigPropertyBuilder;
 import net.minecraft.resources.Identifier;
 
 import java.util.List;
@@ -29,7 +30,6 @@ public class Config {
     // Mob Rules
     public static final Value<Boolean> mrCreepersBurn;
     public static final Value<Boolean> mrVexSpawn;
-    public static final Value<Boolean> mrEvokerDeath;
     public static final Value<Boolean> mrNetherSkeleton;
 
     public static final Value<Boolean> mrPigLitters;
@@ -52,8 +52,16 @@ public class Config {
     // Harvesting Tweaks
     public static final Value<Boolean> ihuReplantEnabled;
     public static final Value<Boolean> ihuTillEnabled;
-    public static final Value<Integer> ihuEfficiencyLvl;
     public static final Value<List<String>> ihuTools;
+
+    // Stone Crusher
+    public static final Value<Boolean> crusherHigherOreRates;
+
+    // Dust Tweaks
+    public static final Value<Boolean> dustInfusing;
+    public static final Value<Boolean> dustRepairs;
+    public static final Value<Boolean> toolCoatings;
+    public static final Value<Integer> coatingUses;
 
     // Minecart Tweaks
     public static final Value<Boolean> mmWoolEnabled;
@@ -69,7 +77,6 @@ public class Config {
 
         mrCreepersBurn = bool(mobRules, "creepersBurn", true, "Creepers burn in daylight");
         mrVexSpawn = bool(mobRules, "vexSpawning", true, "Allow vexes to spawn (TRUE Vanilla behaviour)");
-        mrEvokerDeath = bool(mobRules, "evokerDeath", false, "Evoker death despawns Vex (TRUE Vanilla behaviour)");
         mrNetherSkeleton = bool(mobRules, "allWitherSkeletons", false, "Replace Skeletons in Nether with Wither Skeletons");
 
         mrPigLitters = bool(mobRules, "pigLitters", true, "When breeding Pigs, there is a chance of up to 3 offspring");
@@ -85,9 +92,11 @@ public class Config {
          * ----------------------------------------------------------- */
         var mining = schema.category("Mining Tweaks").comment("Mining Tweaks");
 
-        imsEnable = bool(mining, "miningSpeedEnabled", true, "Enable Mining Speed Tweak?");
+        // Synced: the client works out mining speed too, so it has to use the server's settings
+        imsEnable = new Value<>(mining.property("miningSpeedEnabled").synced()
+                .comment("Enable Mining Speed Tweak?").boolOf(true));
 
-        imsTools = items(mining, "mining_speed_tools", "Tools that should get a speed bump:",
+        imsTools = items(mining.property("mining_speed_tools").synced(), "Tools that should get a speed bump:",
                 "minecraft:diamond_pickaxe", "minecraft:netherite_pickaxe");
 
         imsTNTBreaksEnable = bool(mining, "tntBreaksBedrock", true, "Enable TNT breaks Bedrock");
@@ -108,13 +117,37 @@ public class Config {
         // but both used the key "unTilling", so they were always the same setting.
         ihuTillEnabled = bool(harvesting, "unTilling", true, "Enable Hoe Tools to Till farmland in a radius, and to unTill farmland?");
 
-        ihuTools = items(harvesting, "hoeTools", "List of Hoe Tools",
+        ihuTools = items(harvesting.property("hoeTools"), "List of Hoe Tools",
                 "minecraft:wooden_hoe", "minecraft:stone_hoe", "minecraft:copper_hoe", "minecraft:iron_hoe",
                 "minecraft:golden_hoe", "minecraft:diamond_hoe", "minecraft:netherite_hoe");
 
-        ihuEfficiencyLvl = new Value<>(harvesting.property("ihu_efficiency_lvl")
-                .comment("Extra efficiency level applied to tilling")
-                .intOf(1, 0, 5));
+        /* -----------------------------------------------------------
+         * Stone Crusher (the Fortune levels are in CrushingFortune)
+         * ----------------------------------------------------------- */
+        var crusher = schema.category("Stone Crusher").comment("Stone Crusher");
+
+        // Synced: JEI shows the rates on the client
+        crusherHigherOreRates = new Value<>(crusher.property("higherOreRates").synced()
+                .comment("Crush ores at Fortune III rates (Nether: Fortune IV) instead of Fortune I (Nether: Fortune II)")
+                .boolOf(false));
+
+        /* -----------------------------------------------------------
+         * Dust Tweaks (the costs and effects are in DustType and ToolCoating)
+         * ----------------------------------------------------------- */
+        var dusts = schema.category("Dust Tweaks").comment("Uses for the Stone Crusher's dusts");
+
+        // Synced: the client shows the anvil result, the mining speed and the tooltips
+        dustInfusing = new Value<>(dusts.property("dustInfusing").synced()
+                .comment("Raise enchantments with dust in the anvil").boolOf(true));
+
+        dustRepairs = new Value<>(dusts.property("dustRepairs").synced()
+                .comment("Repair gear in the anvil with dust of its own material").boolOf(true));
+
+        toolCoatings = new Value<>(dusts.property("toolCoatings").synced()
+                .comment("Craft a tool with dust to coat it for a number of uses").boolOf(true));
+
+        coatingUses = new Value<>(dusts.property("coatingUses").synced()
+                .comment("Uses each dust adds to a coating. A tool holds up to 8 dust").intOf(50, 1, 1000));
 
         /* -----------------------------------------------------------
          * Minecart Tweaks
@@ -135,11 +168,11 @@ public class Config {
     }
 
     // A list of item ids. Only the format is checked: on Fabric other mods may not have registered their items yet
-    private static Value<List<String>> items(ConfigCategoryBuilder category, String name, String comment, String... defaults) {
+    private static Value<List<String>> items(ConfigPropertyBuilder property, String comment, String... defaults) {
         ConfigValidator<String> validItemId = value -> Identifier.tryParse(value) != null
                 ? DataResult.success(value)
                 : DataResult.error(() -> "Not a valid item id: " + value);
-        return new Value<>(category.property(name).comment(comment).validateWith(validItemId).listOf(String.class, List.of(defaults)));
+        return new Value<>(property.comment(comment).validateWith(validItemId).listOf(String.class, List.of(defaults)));
     }
 
     public static void register() {

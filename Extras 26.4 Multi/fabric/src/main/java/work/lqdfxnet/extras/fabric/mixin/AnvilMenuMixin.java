@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import work.lqdfxnet.extras.dust.DustAnvil;
 import work.lqdfxnet.extras.tweaks.anvil.AnvilPlayerHead;
 import work.lqdfxnet.extras.tweaks.anvil.AnvilReduceCost;
 
@@ -49,6 +50,13 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
             this.resultSlots.setItem(0, head);
             this.cost.set(1);
             this.repairItemCountCost = 0;
+        }
+
+        DustAnvil.Result dust = DustAnvil.apply(left, this.inputSlots.getItem(1), this.itemName, this.player.registryAccess());
+        if (dust != null) {
+            this.resultSlots.setItem(0, dust.output());
+            this.cost.set(dust.xpLevels());
+            this.repairItemCountCost = dust.dustUsed();
         }
         this.broadcastChanges();
     }

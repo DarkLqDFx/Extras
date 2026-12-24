@@ -15,7 +15,6 @@ import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import work.lqdfxnet.extras.Config;
 import work.lqdfxnet.extras.Lqdfxsextras;
 
@@ -25,7 +24,9 @@ public class ReplantCropBlock {
 
     public static void initialize() {
         BlockCallback.Use.EVENT.register((player, level, hand, hitResult) -> {
-            if (level instanceof ServerLevel serverLevel && !player.isSpectator()) {
+            // The click comes in once per hand, so only harvest on the main hand
+            if (level instanceof ServerLevel serverLevel && hand == InteractionHand.MAIN_HAND
+                    && !player.isSpectator() && Config.ihuReplantEnabled.get()) {
                 onCropHarvest(player, serverLevel, hitResult.getBlockPos());
             }
             return InteractionEventResult.DEFAULT;   // the normal click still happens
@@ -69,33 +70,31 @@ public class ReplantCropBlock {
     }
 
     private static boolean isMature(BlockState state) {
-        IntegerProperty clickedAgeProp = ToolUtilities.getAgeProperty(state.getBlock());
-        if (clickedAgeProp == null) return false;
-        int clickedMaxAge = ToolUtilities.getMaxAge(state.getBlock());
-        return state.getValue(clickedAgeProp) == clickedMaxAge;
+        return switch (state.getBlock()) {
+            case CropBlock crop -> crop.isMaxAge(state);
+            case CocoaBlock _ -> state.getValue(CocoaBlock.AGE) == CocoaBlock.MAX_AGE;
+            case NetherWartBlock _ -> state.getValue(NetherWartBlock.AGE) == NetherWartBlock.MAX_AGE;
+            default -> false;
+        };
     }
 
     private static void doHarvest(ServerLevel level, BlockState state, BlockPos origin) {
         Lqdfxsextras.queueServerWork(1, () -> {
+            if (level.getBlockState(origin) != state) return;   // already harvested or broken
             int xp = level.getRandom().nextInt(3) + 1;
             level.destroyBlock(origin, true);
             level.addFreshEntity(new ExperienceOrb(level, origin.getX() + 0.5, origin.getY() + 0.5, origin.getZ() + 0.5, xp));
-            doReplanting(level, origin, getReplantState(state));
+            level.setBlock(origin, getReplantState(state), Block.UPDATE_ALL);
         });
     }
 
-    private static void doReplanting(ServerLevel level, BlockPos pos, BlockState prevState) {
-        Block block = prevState.getBlock();
-        if (!(block instanceof CropBlock cropBlock)) return;
-        BlockState newState = cropBlock.getStateForAge(0);
-        level.setBlock(pos, newState, Block.UPDATE_ALL);
-    }
-
+    // The same crop at age 0. Cocoa keeps the side of the log it was on
     private static BlockState getReplantState(BlockState state) {
-        if (state.getBlock() instanceof CocoaBlock) return state.setValue(CocoaBlock.AGE, 0);
-        else if (state.getBlock() instanceof NetherWartBlock) return state.setValue(NetherWartBlock.AGE, 0);
-        else if (state.getBlock() instanceof CropBlock) return state.setValue(ToolUtilities.getAgeProperty(state.getBlock()), 0);
-
-        return state;
+        return switch (state.getBlock()) {
+            case CropBlock crop -> crop.getStateForAge(0);
+            case CocoaBlock _ -> state.setValue(CocoaBlock.AGE, 0);
+            case NetherWartBlock _ -> state.setValue(NetherWartBlock.AGE, 0);
+            default -> state;
+        };
     }
 }

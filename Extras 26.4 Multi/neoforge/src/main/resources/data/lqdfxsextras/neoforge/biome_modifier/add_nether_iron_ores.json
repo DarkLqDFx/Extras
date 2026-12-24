@@ -1,10 +1,1 @@
-{
-  "type": "neoforge:add_features",
-  "biomes": [
-    "minecraft:nether_wastes",
-    "minecraft:crimson_forest",
-    "minecraft:warped_forest"
-  ],
-  "features": "lqdfxsextras:nether_iron_ore_placed",
-  "step": "underground_ores"
-}
+{ "neoforge:conditions": [ { "type": "neoforge:never" } ], "fabric:load_conditions": [ { "condition": "fabric:not", "value": { "condition": "fabric:true" } } ] }

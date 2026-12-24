@@ -14,6 +14,10 @@ fabricLoader = "0.20.1"
 kuma = "26.4.0.3"
 # See https://maven.blamejared.com/mezz/jei/
 jei = "32.5.0.18"
+# See https://maven.theillusivec4.top/top/theillusivec4/curios/curios-neoforge/
+curios = "18.0.0-beta.2+26.4"
+# See https://maven.nucleoid.xyz/#/releases/eu/pb4/trinkets
+trinkets = "4.3.1+26.4"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
@@ -33,6 +37,9 @@ kumaFabric = { module = "net.blay09.mods:kuma-api-fabric", version.ref = "kuma" 
 jeiCommonApi = { module = "mezz.jei:jei-26.4.1-common-api", version.ref = "jei" }
 jeiFabric = { module = "mezz.jei:jei-26.4.1-fabric", version.ref = "jei" }
 jeiNeoForge = { module = "mezz.jei:jei-26.4.1-neoforge", version.ref = "jei" }
+
+curiosNeoForge = { module = "top.theillusivec4.curios:curios-neoforge", version.ref = "curios" }
+trinkets = { module = "eu.pb4:trinkets", version.ref = "trinkets" }
 
 neoForm = { module = "net.neoforged:neoform", version.ref = "neoForm" }
 neoForge = { module = "net.neoforged:neoforge", version.ref = "neoForge" }

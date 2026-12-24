@@ -4,7 +4,9 @@
   "package": "work.lqdfxnet.extras.mixin",
   "refmap": "lqdfxsextras.refmap.json",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [],
+  "mixins": [
+    "EnchantmentHelperMixin"
+  ],
   "client": [
     "AbstractSoundInstanceAccessor",
     "MinecartSoundInstanceMixin",

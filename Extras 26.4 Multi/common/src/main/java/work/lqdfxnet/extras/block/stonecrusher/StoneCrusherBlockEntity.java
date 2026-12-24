@@ -36,8 +36,10 @@ import org.jspecify.annotations.Nullable;
 import work.lqdfxnet.extras.block.ModBlockEntities;
 import work.lqdfxnet.extras.menu.custom.StoneCrusherMenu;
 import work.lqdfxnet.extras.recipe.ModCustomRecipes;
+import work.lqdfxnet.extras.recipe.custom.CrushingFortune;
 import work.lqdfxnet.extras.recipe.custom.StoneCrushingRecipe;
 import work.lqdfxnet.extras.recipe.custom.StoneCrushingRecipeInput;
+import work.lqdfxnet.extras.tag.ModTags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,6 +73,9 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
     public static final int SLOT_FUEL = 1;
     public static final int FIRST_OUTPUT_SLOT = INPUT_SLOTS;
     public static final int SLOTS = INPUT_SLOTS + OUTPUT_SLOTS;
+
+    /** Progress per tick: 1 with normal fuel, this much while lava burns. Lava lasts as long as it always did. */
+    public static final int LAVA_SPEED = 2;
 
     private static final Codec<List<ItemStack>> STACKS_CODEC = ItemStack.OPTIONAL_CODEC.listOf();
 
@@ -203,6 +208,7 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
 
     private int litTime = 0;       // ticks left on the fuel item that is currently burning
     private int litDuration = 0;   // full burn time of that fuel item (used to scale the flame)
+    private boolean lavaFueled = false;   // the fuel item that is currently burning is lava
 
     public StoneCrusherBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.STONE_CRUSHER_BE.asSupplier().get(), worldPosition, blockState);
@@ -256,6 +262,7 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
         output.putInt("stonecrusher.max_progress", maxProgress);
         output.putInt("stonecrusher.lit_time", litTime);
         output.putInt("stonecrusher.lit_duration", litDuration);
+        output.putBoolean("stonecrusher.lava_fueled", lavaFueled);
     }
 
     @Override
@@ -269,6 +276,7 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
         maxProgress = input.getIntOr("stonecrusher.max_progress", StoneCrushingRecipe.DEFAULT_PROCESSING_TIME);
         litTime = input.getIntOr("stonecrusher.lit_time", 0);
         litDuration = input.getIntOr("stonecrusher.lit_duration", 0);
+        lavaFueled = input.getBooleanOr("stonecrusher.lava_fueled", false);
     }
 
     private void saveSlots(ValueOutput output, int firstSlot, int count) {
@@ -289,6 +297,7 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
      *     and room for the results.
      *  3. Progress only advances while lit. If the fuel runs out (and there is
      *     none to replace it) or the input is removed, progress resets.
+     *  4. Lava as the fuel crushes LAVA_SPEED times as fast, in any dimension.
      */
     public void tick(Level level, BlockPos pos, BlockState state) {
         boolean wasLit = isLit();
@@ -301,7 +310,7 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
         Optional<RecipeHolder<StoneCrushingRecipe>> recipeHolder = getCurrentRecipe(level);
         StoneCrushingRecipe recipe = recipeHolder.map(RecipeHolder::value).orElse(null);
 
-        boolean canCrush = recipe != null && hasRoomForResults(recipe);
+        boolean canCrush = recipe != null && hasRoomForResults(level, recipe);
 
         if (!isLit() && canCrush) {
             changed = tryConsumeFuel(level);
@@ -352,6 +361,8 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
             return false;
         }
 
+        boolean isLava = fuel.is(ModTags.Items.LAVA_BUCKETS);
+
         // Lava bucket -> empty bucket, etc. Grab it before the stack is gone.
         ItemStackTemplate remainder = Balm.hooks().getCraftingRemainingItem(fuel);
 
@@ -360,6 +371,7 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
             this.items.set(SLOT_FUEL, remainder != null ? remainder.create() : ItemStack.EMPTY);
         }
 
+        lavaFueled = isLava;
         litTime = burnTime;
         litDuration = burnTime;
         return true;
@@ -376,16 +388,16 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
 
     /*
      * Stall rule: only crush if EVERY result at its MAX count (bonuses included)
-     * would fit in the output slots. That way a lucky roll can never overflow.
+     * would fit in the output slots, Fortune included. That way a lucky roll can never overflow.
      *
      * Tried out on a copy of the output slots, so nothing actually changes - it's a dry run.
      */
-    private boolean hasRoomForResults(StoneCrushingRecipe recipe) {
+    private boolean hasRoomForResults(Level level, StoneCrushingRecipe recipe) {
         List<ItemStack> outputs = new ArrayList<>(OUTPUT_SLOTS);
         for (ItemStack stack : outputSlots()) {
             outputs.add(stack.copy());
         }
-        for (ItemStack stack : recipe.worstCaseResults()) {
+        for (ItemStack stack : recipe.worstCaseResults(CrushingFortune.levelIn(level.dimension()))) {
             if (insertInto(outputs, stack) < stack.getCount()) {
                 return false;
             }
@@ -395,7 +407,7 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
 
     // Crushing finished: take 1 input, roll the results, put them in the output slots.
     private void crushItem(Level level, StoneCrushingRecipe recipe) {
-        List<ItemStack> results = recipe.rollResults(level.getRandom());
+        List<ItemStack> results = recipe.rollResults(level.getRandom(), CrushingFortune.levelIn(level.dimension()));
 
         this.items.get(SLOT_CRUSH).shrink(1);
         for (ItemStack stack : results) {
@@ -437,7 +449,7 @@ public class StoneCrusherBlockEntity extends BlockEntity implements WorldlyConta
     }
 
     private void increaseProgress() {
-        this.progress++;
+        this.progress += lavaFueled ? LAVA_SPEED : 1;
     }
 
 

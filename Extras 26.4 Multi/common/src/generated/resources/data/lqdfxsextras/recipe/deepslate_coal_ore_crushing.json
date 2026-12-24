@@ -7,12 +7,7 @@
       "max": 1
     },
     {
-      "id": "minecraft:coal",
-      "max": 3,
-      "min": 3
-    },
-    {
-      "chance": 0.2,
+      "fortune": "ore_drops",
       "id": "minecraft:coal",
       "max": 1
     },

@@ -44,6 +44,7 @@
     "balm-fabric": ">=${balm_version}"
   },
   "suggests": {
+    "trinkets_updated": "*"
   },
   "custom": {
     "modmenu": {

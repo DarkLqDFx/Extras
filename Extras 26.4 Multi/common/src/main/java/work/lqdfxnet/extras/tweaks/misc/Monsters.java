@@ -1,22 +1,15 @@
 package work.lqdfxnet.extras.tweaks.misc;
 
-import net.blay09.mods.balm.platform.event.callback.LivingEntityCallback;
 import net.blay09.mods.balm.platform.event.callback.ServerTickCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.Vex;
-import net.minecraft.world.entity.monster.illager.Evoker;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import work.lqdfxnet.extras.Config;
 import work.lqdfxnet.extras.Lqdfxsextras;
 
@@ -28,10 +21,6 @@ public class Monsters {
 
     public static void initialize() {
         ServerTickCallback.ServerEntityTick.BEFORE.register(Monsters::burnMonster);
-        LivingEntityCallback.Death.Before.EVENT.register((entity, damageSource, damage) -> {
-            onEvokerDied(entity);
-            return true;
-        });
     }
 
     /* -----------------------------------------------------------
@@ -51,33 +40,6 @@ public class Monsters {
 
     }
 
-
-    /* -----------------------------------------------------------
-     * onEvokerDeath
-     *  When an Evoker dies, the Vex in a 16 block radius
-     *  will also be despawned
-     * ----------------------------------------------------------- */
-    public static void onEvokerDied(LivingEntity entity) {
-
-        // Server side event only
-        if (entity.level().isClientSide()) return;
-        if (!(entity instanceof Evoker evoker)) return;
-        if (!vexDespawnOnEvokerDeathEnabled()) return;
-
-        LevelAccessor world = evoker.level();
-        Vec3 center = evoker.position();
-
-        // Search only for Vex entities within radius
-        for (Vex vex : world.getEntitiesOfClass(
-                Vex.class,
-                new AABB(center, center).inflate(16),
-                EntitySelector.NO_SPECTATORS
-        )) {
-            if (vex.getOwner() == evoker) {
-                vex.discard();
-            }
-        }
-    }
 
     /* -----------------------------------------------------------
      * canSunBurn - Helper Method
@@ -110,9 +72,6 @@ public class Monsters {
     /* -----------------------------------------------------------
      * ModConfig Helper shortcuts
      * ----------------------------------------------------------- */
-    private static boolean vexDespawnOnEvokerDeathEnabled() {
-        return Config.mrEvokerDeath.get();
-    }
     private static boolean creepersBurnEnabled() {
         return Config.mrCreepersBurn.get();
     }

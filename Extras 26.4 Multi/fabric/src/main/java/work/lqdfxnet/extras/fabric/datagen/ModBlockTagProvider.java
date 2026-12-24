@@ -38,13 +38,6 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
                 /* Custom Ores */
                 .add(ModBlocks.DEEPSLATE_QUARTZ_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_COAL_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_COPPER_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_DIAMOND_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_EMERALD_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_IRON_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_LAPIS_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_REDSTONE_ORE.asResourceKey())
                 .add(ModBlocks.GRANITE_QUARTZ_ORE.asResourceKey())
                 .add(ModBlocks.DEEPSLATE_QUARTZ_ORE.asResourceKey());
 
@@ -64,13 +57,6 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
         tag(ORES)
                 .add(ModBlocks.DEEPSLATE_QUARTZ_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_COAL_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_COPPER_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_DIAMOND_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_EMERALD_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_IRON_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_LAPIS_ORE.asResourceKey())
-                .add(ModBlocks.NETHER_REDSTONE_ORE.asResourceKey())
                 .add(ModBlocks.GRANITE_QUARTZ_ORE.asResourceKey())
                 .add(ModBlocks.DEEPSLATE_QUARTZ_ORE.asResourceKey());
     }

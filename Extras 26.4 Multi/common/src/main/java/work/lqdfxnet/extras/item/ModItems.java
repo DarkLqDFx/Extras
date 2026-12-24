@@ -6,6 +6,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import work.lqdfxnet.extras.item.buckets.VillagerBucketItem;
 import work.lqdfxnet.extras.item.chisel.ChiselItem;
+import work.lqdfxnet.extras.item.magnet.MagnetItem;
+import work.lqdfxnet.extras.item.magnet.MagnetTier;
 import work.lqdfxnet.extras.item.trowel.TrowelItem;
 import work.lqdfxnet.extras.tweaks.dispenser.ModDispenseBehaviors;
 
@@ -31,6 +33,9 @@ public class ModItems {
     public static DeferredItem WITHER_SKELETON_FRAGMENTED_SKULL;
     public static DeferredItem TROWEL_ITEM;
     public static DeferredItem CHISEL_ITEM;
+    public static DeferredItem MAGNET_TIER_1;
+    public static DeferredItem MAGNET_TIER_2;
+    public static DeferredItem MAGNET_TIER_3;
 
     // Villager type id -> filled bucket. Filled in initialize
     public static final Map<Identifier, DeferredItem> VILLAGER_BUCKET_BY_TYPE = new HashMap<>();
@@ -75,5 +80,9 @@ public class ModItems {
         TROWEL_ITEM = items.register("iron_trowel", TrowelItem::new, props -> props.durability(256).stacksTo(1)).asDeferredItem();
 
         CHISEL_ITEM = items.register("iron_chisel", ChiselItem::new, props -> props.durability(256).stacksTo(1)).asDeferredItem();
+
+        MAGNET_TIER_1 = items.register("magnet_tier_1", props -> new MagnetItem(MagnetTier.TIER_1, props), props -> props.stacksTo(1)).asDeferredItem();
+        MAGNET_TIER_2 = items.register("magnet_tier_2", props -> new MagnetItem(MagnetTier.TIER_2, props), props -> props.stacksTo(1)).asDeferredItem();
+        MAGNET_TIER_3 = items.register("magnet_tier_3", props -> new MagnetItem(MagnetTier.TIER_3, props), props -> props.stacksTo(1)).asDeferredItem();
     }
 }

@@ -7,12 +7,7 @@
       "max": 1
     },
     {
-      "id": "minecraft:raw_iron",
-      "max": 3,
-      "min": 3
-    },
-    {
-      "chance": 0.2,
+      "fortune": "ore_drops",
       "id": "minecraft:raw_iron",
       "max": 1
     },

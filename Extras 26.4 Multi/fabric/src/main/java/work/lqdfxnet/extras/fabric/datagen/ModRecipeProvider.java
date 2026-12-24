@@ -120,6 +120,37 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
                     .save(output);
 
+            // Magnets: an iron horseshoe with redstone and lapis dust on its poles, then each tier upgrades the one below it
+            shaped(RecipeCategory.TOOLS, ModItems.MAGNET_TIER_1)
+                    .pattern("iir")
+                    .pattern("i  ")
+                    .pattern("iil")
+                    .define('i', Items.IRON_INGOT)
+                    .define('r', Items.REDSTONE)
+                    .define('l', ModItems.LAPIS_LAZULI_DUST)
+                    .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                    .save(output);
+
+            shaped(RecipeCategory.TOOLS, ModItems.MAGNET_TIER_2)
+                    .pattern("glg")
+                    .pattern("lml")
+                    .pattern("glg")
+                    .define('g', ModItems.GOLD_DUST)
+                    .define('l', ModItems.LAPIS_LAZULI_DUST)
+                    .define('m', ModItems.MAGNET_TIER_1)
+                    .unlockedBy("has_magnet_tier_1", has(ModItems.MAGNET_TIER_1))
+                    .save(output);
+
+            shaped(RecipeCategory.TOOLS, ModItems.MAGNET_TIER_3)
+                    .pattern("ded")
+                    .pattern("eme")
+                    .pattern("ded")
+                    .define('d', ModItems.DIAMOND_DUST)
+                    .define('e', ModItems.EMERALD_DUST)
+                    .define('m', ModItems.MAGNET_TIER_2)
+                    .unlockedBy("has_magnet_tier_2", has(ModItems.MAGNET_TIER_2))
+                    .save(output);
+
             shaped(RecipeCategory.MISC, ModBlocks.GRASS_CARPET)
                     .pattern("sss")
                     .define('s', Items.SHORT_GRASS)

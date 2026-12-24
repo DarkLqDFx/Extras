@@ -18,13 +18,7 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> DEEPSLATE_QUARTZ_ORE_PLACED = registerKey("deepslate_quartz_ore_placed");
 
     /* Nether Ores */
-    public static final ResourceKey<PlacedFeature> NETHER_COAL_ORE_PLACED = registerKey("nether_coal_ore_placed");
-    public static final ResourceKey<PlacedFeature> NETHER_COPPER_ORE_PLACED = registerKey("nether_copper_ore_placed");
-    public static final ResourceKey<PlacedFeature> NETHER_DIAMOND_ORE_PLACED = registerKey("nether_diamond_ore_placed");
-    public static final ResourceKey<PlacedFeature> NETHER_EMERALD_ORE_PLACED = registerKey("nether_emerald_ore_placed");
-    public static final ResourceKey<PlacedFeature> NETHER_IRON_ORE_PLACED = registerKey("nether_iron_ore_placed");
-    public static final ResourceKey<PlacedFeature> NETHER_LAPIS_ORE_PLACED = registerKey("nether_lapis_ore_placed");
-    public static final ResourceKey<PlacedFeature> NETHER_REDSTONE_ORE_PLACED = registerKey("nether_redstone_ore_placed");
+    // Nothing added yet
 
     /* End Ores */
     // Nothing added yet
@@ -38,28 +32,6 @@ public class ModPlacedFeatures {
 
         register(context, DEEPSLATE_QUARTZ_ORE_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.DEEPSLATE_QUARTZ_ORE_KEY),
                 ModOrePlacements.absoluteOrePlacement(6, true, -64, 0));
-
-        //String nameOre = NETHER_COAL_ORE_PLACED.identifier().toString();
-        register(context, NETHER_COAL_ORE_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.NETHER_COAL_ORE_KEY),
-                ModOrePlacements.offsetOrePlacement(20, true, 40, 10));
-
-        register(context, NETHER_COPPER_ORE_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.NETHER_COPPER_ORE_KEY),
-                ModOrePlacements.offsetOrePlacement(12, false, 40, 10));
-
-        register(context, NETHER_DIAMOND_ORE_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.NETHER_DIAMOND_ORE_KEY),
-                ModOrePlacements.offsetOrePlacement(6,true,40,10));
-
-        register(context, NETHER_EMERALD_ORE_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.NETHER_EMERALD_ORE_KEY),
-                ModOrePlacements.offsetOrePlacement(6, true,40, 10));
-
-        register(context, NETHER_IRON_ORE_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.NETHER_IRON_ORE_KEY),
-                ModOrePlacements.offsetOrePlacement(8, false, 40, 56));
-
-        register(context, NETHER_LAPIS_ORE_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.NETHER_LAPIS_ORE_KEY),
-                ModOrePlacements.offsetOrePlacement(10, false, 40, 56));
-
-        register(context, NETHER_REDSTONE_ORE_PLACED, configuredFeatures.getOrThrow(ModConfiguredFeatures.NETHER_REDSTONE_ORE_KEY),
-                ModOrePlacements.offsetOrePlacement(10, false, 40, 56));
     }
 
 

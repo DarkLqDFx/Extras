@@ -1,9 +1,13 @@
 package work.lqdfxnet.extras.tweaks;
 
+import work.lqdfxnet.extras.dust.ToolCoating;
 import work.lqdfxnet.extras.item.buckets.VillagerBucketEvent;
+import work.lqdfxnet.extras.item.magnet.MagnetPickup;
+import work.lqdfxnet.extras.item.magnet.MagnetToggle;
 import work.lqdfxnet.extras.tweaks.armorstand.ArmorStandMannequin;
 import work.lqdfxnet.extras.tweaks.misc.Monsters;
 import work.lqdfxnet.extras.tweaks.nametags.NameTagRename;
+import work.lqdfxnet.extras.tweaks.tools.MiningSpeed;
 import work.lqdfxnet.extras.tweaks.tools.ReplantCropBlock;
 import work.lqdfxnet.extras.tweaks.tools.Tilling;
 import work.lqdfxnet.extras.tweaks.tools.ToolUtilities;
@@ -17,10 +21,14 @@ public class ModTweaks {
 
     public static void initialize() {
         ArmorStandMannequin.initialize();
+        MagnetPickup.initialize();
+        MagnetToggle.initialize();
+        MiningSpeed.initialize();
         Monsters.initialize();
         NameTagRename.initialize();
         ReplantCropBlock.initialize();
         Tilling.initialize();
+        ToolCoating.initialize();
         ToolUtilities.initialize();
         VillagerBucketEvent.initialize();
         WaxedPoi.initialize();

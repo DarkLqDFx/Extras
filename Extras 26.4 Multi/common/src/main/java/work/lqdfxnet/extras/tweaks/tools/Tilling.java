@@ -55,8 +55,8 @@ public class Tilling {
         if (!tillable && !waterLogged) return InteractionEventResult.DEFAULT;
 
         int radius = ToolUtilities.getTierRadius(heldTool.toString());
-        int efficiencyLevel = ToolUtilities.checkEfficiency(heldTool, level);
-        if (efficiencyLevel >= 1 && efficiencyLevel <= 2) radius += efficiencyLevel;
+        // Any Efficiency level moves the hoe up one tier, never more. Netherite (7x7) reaches the 9x9 maximum
+        if (ToolUtilities.checkEfficiency(heldTool, level) >= 1) radius++;
 
         BlockState farmland = BuiltInRegistries.BLOCK.getValue(Identifier.parse("minecraft:farmland")).defaultBlockState();
 

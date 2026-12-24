@@ -14,6 +14,10 @@ public class ModTags {
 
         public static final TagKey<Item> CANDLES = createTag("candles");
 
+        // Shared by NeoForge and Fabric. Any of these makes the Stone Crusher faster.
+        public static final TagKey<Item> LAVA_BUCKETS =
+                TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "buckets/lava"));
+
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, Lqdfxsextras.id(name));
         }

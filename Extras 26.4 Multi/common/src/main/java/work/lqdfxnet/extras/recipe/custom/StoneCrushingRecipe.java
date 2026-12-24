@@ -21,12 +21,11 @@ import java.util.List;
  * JSON:
  * {
  *   "type": "lqdfxsextras:stone_crushing",
- *   "ingredient": "#c:ores/iron",
+ *   "ingredient": "minecraft:iron_ore",
  *   "processing_time": 200,          (optional, default 200)
  *   "results": [
  *     { "id": "minecraft:gravel" },
- *     { "id": "lqdfxsextras:iron_dust", "min": 2 },
- *     { "id": "lqdfxsextras:iron_dust", "chance": 0.1 },
+ *     { "id": "minecraft:raw_iron", "fortune": "ore_drops" },
  *     { "id": "minecraft:flint", "chance": 0.1 }
  *   ]
  * }
@@ -54,10 +53,10 @@ public record StoneCrushingRecipe(Ingredient ingredient, int processingTime, Lis
             );
 
     // Rolls every result entry. Failed bonus rolls are left out.
-    public List<ItemStack> rollResults(RandomSource random) {
+    public List<ItemStack> rollResults(RandomSource random, int fortuneLevel) {
         List<ItemStack> rolled = new ArrayList<>();
         for (CrushingResult result : results) {
-            ItemStack stack = result.roll(random);
+            ItemStack stack = result.roll(random, fortuneLevel);
             if (!stack.isEmpty()) {
                 rolled.add(stack);
             }
@@ -65,11 +64,11 @@ public record StoneCrushingRecipe(Ingredient ingredient, int processingTime, Lis
         return rolled;
     }
 
-    // Every entry at its max count, bonuses included - the most one crush can ever output.
-    public List<ItemStack> worstCaseResults() {
+    // Every entry at its max count, bonuses and Fortune included - the most one crush can ever output.
+    public List<ItemStack> worstCaseResults(int fortuneLevel) {
         List<ItemStack> list = new ArrayList<>();
         for (CrushingResult result : results) {
-            list.add(result.worstCase());
+            list.add(result.worstCase(fortuneLevel));
         }
         return list;
     }

@@ -1,8 +1,6 @@
 package work.lqdfxnet.extras.fabric.datagen;
 
 import net.minecraft.client.data.models.BlockModelGenerators;
-import net.minecraft.client.data.models.MultiVariant;
-import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
@@ -10,7 +8,6 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import work.lqdfxnet.extras.block.ModBlocks;
 import work.lqdfxnet.extras.Lqdfxsextras;
 
@@ -46,21 +43,6 @@ public final class ModOreModels {
 
 
     private static void customOres(BlockModelGenerators blockModels) {
-        /* -----------------------------------------------------------
-         * Nether Ores
-         * ----------------------------------------------------------- */
-        Block netherrack = Blocks.NETHERRACK;
-        Material basaltSide = TextureMapping.getBlockTexture(Blocks.BASALT, "_side");
-        Material basaltTop = TextureMapping.getBlockTexture(Blocks.BASALT, "_top");
-
-        modOreBlock(blockModels, ModBlocks.NETHER_COAL_ORE.asBlock(), ORE_TEMPLATE, baseOreTextures(netherrack, "coal_ore"));
-        modOreBlock(blockModels, ModBlocks.NETHER_COPPER_ORE.asBlock(), ORE_TEMPLATE, baseOreTextures(netherrack, "copper_ore"));
-        modOreBlock(blockModels, ModBlocks.NETHER_DIAMOND_ORE.asBlock(), ORE_COLUMN_TEMPLATE, oreColumnTextures(basaltSide, basaltTop, "diamond_ore"));
-        modOreBlock(blockModels, ModBlocks.NETHER_EMERALD_ORE.asBlock(), ORE_TEMPLATE, baseOreTextures(netherrack, "emerald_ore"));
-        modOreBlock(blockModels, ModBlocks.NETHER_IRON_ORE.asBlock(), ORE_TEMPLATE, baseOreTextures(netherrack, "iron_ore"));
-        modOreBlock(blockModels, ModBlocks.NETHER_LAPIS_ORE.asBlock(), ORE_TEMPLATE, baseOreTextures(netherrack, "lapis_ore"));
-        redstoneOreBlock(blockModels, ModBlocks.NETHER_REDSTONE_ORE.asBlock(), netherrack);
-
         /* -----------------------------------------------------------
          * Overworld ores - Stone / Deepslate pairs
          * ----------------------------------------------------------- */
@@ -117,18 +99,7 @@ public final class ModOreModels {
                 BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
     }
 
-    // MOD redstone ore: off + _on models, blockstate switches on LIT
-    private static void redstoneOreBlock(BlockModelGenerators blockModels, Block block, Block base) {
-        Identifier off = ORE_TEMPLATE.create(block, baseOreTextures(base, "redstone_ore_off"), blockModels.modelOutput);
-        Identifier on = ORE_TEMPLATE.createWithSuffix(block, "_on", baseOreTextures(base, "redstone_ore_on"), blockModels.modelOutput);
-
-        MultiVariant offVariant = BlockModelGenerators.plainVariant(off);
-        MultiVariant onVariant = BlockModelGenerators.plainVariant(on);
-        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
-                .with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.LIT, onVariant, offVariant)));
-    }
-
-    // MOD basalt ore: top/sides are different
+    // MOD column ore (deepslate): top/sides are different
     private static TextureMapping oreColumnTextures(Material side, Material end, String overlay) {
         return new TextureMapping()
                 .put(TextureSlot.SIDE, side)

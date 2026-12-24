@@ -3,6 +3,7 @@ package work.lqdfxnet.extras.recipe;
 import net.blay09.mods.balm.world.item.crafting.BalmRecipeTypeRegistrar;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import work.lqdfxnet.extras.dust.ToolCoatingRecipe;
 import work.lqdfxnet.extras.recipe.custom.SawMillRecipe;
 import work.lqdfxnet.extras.recipe.custom.StoneCrushingRecipe;
 
@@ -15,6 +16,9 @@ public class ModCustomRecipes {
     /* Sawmill */
     public static Supplier<RecipeSerializer<SawMillRecipe>> SAWING_SERIALIZER;
     public static Supplier<RecipeType<SawMillRecipe>> SAWING_TYPE;
+
+    /* Tool coatings: crafting grid */
+    public static Supplier<RecipeSerializer<ToolCoatingRecipe>> TOOL_COATING_SERIALIZER;
 
     public static void initialize(BalmRecipeTypeRegistrar recipes) {
         STONE_CRUSHING_SERIALIZER = recipes.registerSerializer("stone_crushing",
@@ -34,5 +38,8 @@ public class ModCustomRecipes {
                 return "sawing";
             }
         }).asSupplier();
+
+        TOOL_COATING_SERIALIZER = recipes.registerSerializer("tool_coating",
+                id -> new RecipeSerializer<>(ToolCoatingRecipe.CODEC, ToolCoatingRecipe.STREAM_CODEC)).asSupplier();
     }
 }

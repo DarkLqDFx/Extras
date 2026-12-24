@@ -8,8 +8,10 @@ import org.slf4j.Logger;
 import work.lqdfxnet.extras.block.ModBlockEntities;
 import work.lqdfxnet.extras.block.ModBlocks;
 import work.lqdfxnet.extras.creativetab.ModCreativeModeTabs;
+import work.lqdfxnet.extras.dust.DustData;
 import work.lqdfxnet.extras.item.ModItems;
 import work.lqdfxnet.extras.item.buckets.VillagerBucketData;
+import work.lqdfxnet.extras.item.magnet.MagnetData;
 import work.lqdfxnet.extras.item.trowel.TrowelItemData;
 import work.lqdfxnet.extras.menu.ModMenuTypes;
 import work.lqdfxnet.extras.recipe.ModCustomRecipes;
@@ -43,6 +45,8 @@ public class Lqdfxsextras {
          * ----------------------------------------------------------- */
         registrars.dataComponentTypes(VillagerBucketData::initialize);
         registrars.dataComponentTypes(TrowelItemData::initialize);
+        registrars.dataComponentTypes(DustData::initialize);
+        registrars.dataComponentTypes(MagnetData::initialize);
         registrars.blocks(ModBlocks::initialize);
         registrars.items(ModItems::initialize);
         registrars.blockEntityTypes(ModBlockEntities::initialize);

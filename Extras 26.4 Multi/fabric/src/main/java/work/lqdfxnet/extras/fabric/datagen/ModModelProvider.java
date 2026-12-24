@@ -33,6 +33,9 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.generateFlatItem(ModItems.WITHER_SKELETON_FRAGMENTED_SKULL.asItem(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.TROWEL_ITEM.asItem(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.CHISEL_ITEM.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MAGNET_TIER_1.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MAGNET_TIER_2.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MAGNET_TIER_3.asItem(), ModelTemplates.FLAT_ITEM);
 
         // Duct block, filtered hopper + villager buckets are intentionally NOT generated here.
         // Their block state / model / item JSONs are handwritten in src/main/resources.

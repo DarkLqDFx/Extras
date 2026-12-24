@@ -22,13 +22,7 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<Feature> DEEPSLATE_QUARTZ_ORE_KEY = registerKey("deepslate_quartz_ore_key");
 
     /* Nether Ores */
-    public static final ResourceKey<Feature> NETHER_COAL_ORE_KEY = registerKey("nether_coal_ore_key");
-    public static final ResourceKey<Feature> NETHER_COPPER_ORE_KEY = registerKey("nether_copper_ore_key");
-    public static final ResourceKey<Feature> NETHER_DIAMOND_ORE_KEY = registerKey("nether_diamond_ore_key");
-    public static final ResourceKey<Feature> NETHER_EMERALD_ORE_KEY = registerKey("nether_emerald_ore_key");
-    public static final ResourceKey<Feature> NETHER_IRON_ORE_KEY = registerKey("nether_iron_ore_key");
-    public static final ResourceKey<Feature> NETHER_LAPIS_ORE_KEY = registerKey("nether_lapis_ore_key");
-    public static final ResourceKey<Feature> NETHER_REDSTONE_ORE_KEY = registerKey("nether_redstone_ore_key");
+    // Nothing added yet
 
     /* End Ores */
     // Nothing added yet
@@ -38,15 +32,6 @@ public class ModConfiguredFeatures {
         /* Overworld Ores */
         context.register(GRANITE_QUARTZ_ORE_KEY, ore(blockMatch(Blocks.GRANITE), ModBlocks.GRANITE_QUARTZ_ORE.asBlock(), 12));
         context.register(DEEPSLATE_QUARTZ_ORE_KEY, ore(tagMatch(BlockTags.DEEPSLATE_ORE_REPLACEABLES), ModBlocks.DEEPSLATE_QUARTZ_ORE.asBlock(), 6));
-
-        /* Nether Ores */
-        context.register(NETHER_COAL_ORE_KEY, ore(tagMatch(BlockTags.BASE_STONE_NETHER), ModBlocks.NETHER_COAL_ORE.asBlock(), 12));
-        context.register(NETHER_COPPER_ORE_KEY, ore(tagMatch(BlockTags.BASE_STONE_NETHER), ModBlocks.NETHER_COPPER_ORE.asBlock(), 10));
-        context.register(NETHER_DIAMOND_ORE_KEY, ore(blockMatch(Blocks.BASALT), ModBlocks.NETHER_DIAMOND_ORE.asBlock(), 4));
-        context.register(NETHER_EMERALD_ORE_KEY, ore(tagMatch(BlockTags.BASE_STONE_NETHER), ModBlocks.NETHER_EMERALD_ORE.asBlock(), 3));
-        context.register(NETHER_IRON_ORE_KEY, ore(tagMatch(BlockTags.BASE_STONE_NETHER), ModBlocks.NETHER_IRON_ORE.asBlock(), 8));
-        context.register(NETHER_LAPIS_ORE_KEY, ore(tagMatch(BlockTags.BASE_STONE_NETHER), ModBlocks.NETHER_LAPIS_ORE.asBlock(), 7));
-        context.register(NETHER_REDSTONE_ORE_KEY, ore(tagMatch(BlockTags.BASE_STONE_NETHER), ModBlocks.NETHER_REDSTONE_ORE.asBlock(), 6));
     }
 
     public static ResourceKey<Feature> registerKey(String name) {

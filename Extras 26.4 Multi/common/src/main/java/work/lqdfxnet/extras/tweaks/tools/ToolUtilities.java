@@ -131,9 +131,9 @@ public class ToolUtilities {
 
         if (toolKey.contains("copper")) return 1;        // Low Tier 1 (3x3)
         if (toolKey.contains("gold")) return 1;          // Low Tier 1 (3x3)
-        if (toolKey.contains("iron")) return 1;          // Low Tier 1 (3x3)
+        if (toolKey.contains("iron")) return 2;          // Low Tier 2 (5x5)
         if (toolKey.contains("diamond")) return 2;       // High Tier 2 (5x5)
-        if (toolKey.contains("netherite")) return 2;     // High Tier 2 (5x5)
+        if (toolKey.contains("netherite")) return 3;     // High Tier 3 (7x7)
 
         return 0; // default No Tier 0 (1x1)
     }

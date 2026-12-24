@@ -101,3 +101,12 @@ modrinth {
         required.project "balm"
     }
 }
+
+tasks.register('collectJar', Copy) {
+    from tasks.named('jar')
+    into "D:/Minecraft Mods Dev/InteliJ Projects/_Jar Files_/"
+}
+
+tasks.named('build') {
+    finalizedBy 'collectJar'
+}

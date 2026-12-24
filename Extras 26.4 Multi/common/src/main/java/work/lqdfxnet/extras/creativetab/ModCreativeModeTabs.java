@@ -34,19 +34,13 @@ public class ModCreativeModeTabs {
                        output.accept(ModItems.WITHER_SKELETON_FRAGMENTED_SKULL);
                        output.accept(ModItems.TROWEL_ITEM);
                        output.accept(ModItems.CHISEL_ITEM);
+                       output.accept(ModItems.MAGNET_TIER_1);
+                       output.accept(ModItems.MAGNET_TIER_2);
+                       output.accept(ModItems.MAGNET_TIER_3);
 
                        /* Overworld Ores */
                         output.accept(ModBlocks.GRANITE_QUARTZ_ORE);
                         output.accept(ModBlocks.DEEPSLATE_QUARTZ_ORE);
-
-                       /* Nether Ores */
-                        output.accept(ModBlocks.NETHER_COAL_ORE);
-                        output.accept(ModBlocks.NETHER_COPPER_ORE);
-                        output.accept(ModBlocks.NETHER_DIAMOND_ORE);
-                        output.accept(ModBlocks.NETHER_EMERALD_ORE);
-                        output.accept(ModBlocks.NETHER_IRON_ORE);
-                        output.accept(ModBlocks.NETHER_LAPIS_ORE);
-                        output.accept(ModBlocks.NETHER_REDSTONE_ORE);
                     })));
     }
 

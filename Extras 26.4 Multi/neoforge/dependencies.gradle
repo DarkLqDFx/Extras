@@ -13,6 +13,10 @@ dependencies {
     compileOnly(libs.jeiNeoForge)
     localRuntime(libs.jeiNeoForge)
 
+    // Curios: lets players wear a magnet as a charm. Players don't need it.
+    compileOnly(variantOf(libs.curiosNeoForge) { classifier('api') })
+    localRuntime(libs.curiosNeoForge)
+
     // You can add other dependencies here as well.
     // Note that CurseMaven and Modrinth Maven, while convenient, does not include transitive dependencies.
     // If you are getting errors about missing classes in dependencies, try using their respective Maven repositories directly instead.

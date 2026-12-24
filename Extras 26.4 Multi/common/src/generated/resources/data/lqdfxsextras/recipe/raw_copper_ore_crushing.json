@@ -4,12 +4,6 @@
   "results": [
     {
       "id": "lqdfxsextras:copper_dust",
-      "max": 2,
-      "min": 2
-    },
-    {
-      "chance": 0.2,
-      "id": "lqdfxsextras:copper_dust",
       "max": 1
     }
   ]
