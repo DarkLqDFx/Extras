@@ -1,8 +1,0 @@
-{
-  "parent": "lqdfxsextras:block/template_ores_column",
-  "textures": {
-    "end": "minecraft:block/basalt_top",
-    "ore": "lqdfxsextras:block/ore_overlay/diamond_ore",
-    "side": "minecraft:block/basalt_side"
-  }
-}
