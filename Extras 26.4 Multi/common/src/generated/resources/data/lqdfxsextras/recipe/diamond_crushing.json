@@ -1,0 +1,10 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:diamond",
+  "results": [
+    {
+      "id": "lqdfxsextras:diamond_dust",
+      "max": 1
+    }
+  ]
+}

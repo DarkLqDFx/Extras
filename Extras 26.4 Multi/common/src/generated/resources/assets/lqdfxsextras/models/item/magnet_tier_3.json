@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lqdfxsextras:item/magnet_tier_3"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "l": "lqdfxsextras:lapis_lazuli_dust",
+    "r": "minecraft:redstone"
+  },
+  "pattern": [
+    "iir",
+    "i  ",
+    "iil"
+  ],
+  "result": {
+    "id": "lqdfxsextras:magnet_tier_1"
+  }
+}

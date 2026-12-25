@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "d": "lqdfxsextras:diamond_dust",
+    "e": "lqdfxsextras:emerald_dust",
+    "m": "lqdfxsextras:magnet_tier_2"
+  },
+  "pattern": [
+    "ded",
+    "eme",
+    "ded"
+  ],
+  "result": {
+    "id": "lqdfxsextras:magnet_tier_3"
+  }
+}

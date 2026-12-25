@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "g": "lqdfxsextras:gold_dust",
+    "l": "lqdfxsextras:lapis_lazuli_dust",
+    "m": "lqdfxsextras:magnet_tier_1"
+  },
+  "pattern": [
+    "glg",
+    "lml",
+    "glg"
+  ],
+  "result": {
+    "id": "lqdfxsextras:magnet_tier_2"
+  }
+}

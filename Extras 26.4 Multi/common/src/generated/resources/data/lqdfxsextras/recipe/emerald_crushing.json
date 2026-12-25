@@ -1,0 +1,10 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:emerald",
+  "results": [
+    {
+      "id": "lqdfxsextras:emerald_dust",
+      "max": 1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "lqdfxsextras:stone_crushing",
+  "ingredient": "minecraft:lapis_lazuli",
+  "results": [
+    {
+      "id": "lqdfxsextras:lapis_lazuli_dust",
+      "max": 1
+    }
+  ]
+}
