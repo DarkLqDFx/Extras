@@ -3,7 +3,9 @@ package work.lqdfxnet.extras.platform;
 import net.blay09.mods.balm.Balm;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.BlockTransformer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
@@ -20,6 +22,11 @@ public interface PlatformHooks {
 
     /** Items worn in accessory slots that another mod adds (Curios on NeoForge, Trinkets on Fabric). Empty without such a mod. */
     default List<WornItem> getWornAccessories(Player player) {
+        return List.of();
+    }
+
+    /** What those accessory slots should show on the body, which leaves out slots the player has hidden. */
+    default List<ItemStack> getVisibleAccessories(LivingEntity entity) {
         return List.of();
     }
 }

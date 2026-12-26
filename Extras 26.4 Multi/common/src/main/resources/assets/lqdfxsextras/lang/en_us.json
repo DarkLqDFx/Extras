@@ -26,6 +26,10 @@
  "lqdfxsextras.configuration.Dust Tweaks.button": "Configure",
  "lqdfxsextras.configuration.Dust Tweaks.tooltip": "",
 
+ "lqdfxsextras.configuration.Backpacks": "Backpacks",
+ "lqdfxsextras.configuration.Backpacks.button": "Configure",
+ "lqdfxsextras.configuration.Backpacks.tooltip": "",
+
  "lqdfxsextras.configuration.Minecart Tweaks": "Minecart Tweaks",
  "lqdfxsextras.configuration.Minecart Tweaks.button": "Configure",
  "lqdfxsextras.configuration.Minecart Tweaks.tooltip": "",
@@ -60,11 +64,13 @@
  "lqdfxsextras.configuration.Mining Tweaks.tntBreaksBedrock.tooltip": "What Black Magic is this!?!\n\nNote: TNT must be as close as possible to Bedrock!",
  "lqdfxsextras.configuration.Mining Tweaks.tntBreakRadius": "Radius of Bedrock destroyed.",
  "lqdfxsextras.configuration.Mining Tweaks.tntBreakRadius.tooltip": "Bigger Number Bigger Hole!\n\nNote: TNT must be as close as possible to Bedrock!",
+ "lqdfxsextras.configuration.Mining Tweaks.excavatorPaths": "Excavator Paths",
+ "lqdfxsextras.configuration.Mining Tweaks.excavatorPaths.tooltip": "Right-clicking the ground with an Excavator makes a 3x3 Dirt Path. Sneak to make a single block.\n\nOFF: Excavators only dig.",
 
  "lqdfxsextras.configuration.Harvesting Tweaks.cropReplanting": "Enable Crop Replanting",
  "lqdfxsextras.configuration.Harvesting Tweaks.cropReplanting.tooltip": "Right-clicking a fully grown crop harvests and re-plants it.\n\nWorks on Cocoa and Nether Wart too.",
  "lqdfxsextras.configuration.Harvesting Tweaks.unTilling": "Enable Un-Till Farmland",
- "lqdfxsextras.configuration.Harvesting Tweaks.unTilling.tooltip": "Shift Right-Clicking with a Hoe will revert Farmland back to Dirt",
+ "lqdfxsextras.configuration.Harvesting Tweaks.unTilling.tooltip": "Shift + Right-Click with a Hoe:\nFarmland turns back into Dirt\nTillable blocks are tilled in an area",
  "lqdfxsextras.configuration.Harvesting Tweaks.hoeTools": "Tool List",
  "lqdfxsextras.configuration.Harvesting Tweaks.hoeTools.button": "Edit",
  "lqdfxsextras.configuration.Harvesting Tweaks.hoeTools.tooltip": "List of Hoes that can be used.\n\nAdd other mod tools to list if needed.",
@@ -81,6 +87,13 @@
  "lqdfxsextras.configuration.Dust Tweaks.coatingUses": "Coating Uses per Dust",
  "lqdfxsextras.configuration.Dust Tweaks.coatingUses.tooltip": "How many uses each dust adds. A tool holds up to 8 dust at a time.",
 
+ "lqdfxsextras.configuration.Backpacks.chestChance": "In Loot Chests (%)",
+ "lqdfxsextras.configuration.Backpacks.chestChance.tooltip": "Chance that a dungeon, mineshaft or village chest holds a Backpack.\n\n0 = never",
+ "lqdfxsextras.configuration.Backpacks.mobChance": "Worn by Mobs (%)",
+ "lqdfxsextras.configuration.Backpacks.mobChance.tooltip": "Chance that a zombie, skeleton or piglin spawns wearing a Backpack. It drops when a player kills them.\n\n0 = never",
+ "lqdfxsextras.configuration.Backpacks.mobLootChance": "Mob Backpacks with Loot (%)",
+ "lqdfxsextras.configuration.Backpacks.mobLootChance.tooltip": "Chance that a Backpack worn by a mob has a little loot in it.",
+
  "lqdfxsextras.configuration.Minecart Tweaks.woolMuffleEnabled": "Quieter Minecarts",
  "lqdfxsextras.configuration.Minecart Tweaks.woolMuffleEnabled.tooltip": "Minecarts on rails placed on wool are quieter (client side)",
  "lqdfxsextras.configuration.Minecart Tweaks.woolMuffleVolume": "Volume Multiplier",
@@ -93,6 +106,8 @@
  "item.lqdfxsextras.villager_bucket_snow": "Bucket of Villager",
  "item.lqdfxsextras.villager_bucket_swamp": "Bucket of Villager",
  "item.lqdfxsextras.villager_bucket_jungle": "Bucket of Villager",
+ "item.lqdfxsextras.villager_bucket_zombie": "Bucket of Zombie Villager",
+ "item.lqdfxsextras.villager_bucket_wandering_trader": "Bucket of Wandering Trader",
 
  "item.lqdfxsextras.wither_skeleton_fragmented_skull": "Wither Skeleton Fragmented Skull",
 
@@ -102,6 +117,7 @@
  "tooltip.lqdfxsextras.adult": "Adult",
  "tooltip.lqdfxsextras.villager_profession_level": "Profession: %s Level: %s",
  "tooltip.lqdfxsextras.unemployed": "Unemployed",
+ "tooltip.lqdfxsextras.trader_time_left": "Leaves %s min after release",
 
 
  "block.lqdfxsextras.stone_crusher_block": "Stone Crusher",
@@ -144,6 +160,7 @@
  "jei.lqdfxsextras.stone_crushing.fortune": "Overworld (Fortune %s): %s-%s",
  "jei.lqdfxsextras.stone_crushing.fortune_nether": "Nether (Fortune %s): %s-%s",
  "jei.lqdfxsextras.sawing": "Sawing",
+ "jei.lqdfxsextras.tool_coating.uses": "Each dust adds %s uses, up to %s dust on a tool",
 
  "screen.lqdfxsextras.nametag_edit": "Edit Name Tag",
  "message.lqdfxsextras.nametag_renamed": "Name tag renamed to: %s",
@@ -169,11 +186,19 @@
  "item.lqdfxsextras.magnet_tier_1": "Magnet (Tier 1)",
  "item.lqdfxsextras.magnet_tier_2": "Magnet (Tier 2)",
  "item.lqdfxsextras.magnet_tier_3": "Magnet (Tier 3)",
+ "item.lqdfxsextras.sledge_hammer_iron": "Iron Sledge Hammer",
+ "item.lqdfxsextras.sledge_hammer_diamond": "Diamond Sledge Hammer",
+ "item.lqdfxsextras.sledge_hammer_netherite": "Netherite Sledge Hammer",
+ "item.lqdfxsextras.excavator_iron": "Iron Excavator",
+ "item.lqdfxsextras.excavator_diamond": "Diamond Excavator",
+ "item.lqdfxsextras.excavator_netherite": "Netherite Excavator",
+ "tooltip.lqdfxsextras.area_tool": "Mines 3x3. Sneak to mine a single block",
  "message.lqdfxsextras.magnet": "%s: %s",
  "message.lqdfxsextras.magnet.none": "You don't have a magnet",
  "trinkets.slot.charm.charm": "Charm",
  "key.category.lqdfxsextras.keys": "LqDFx's Extras",
  "key.lqdfxsextras.toggle_magnet": "Turn Magnet On/Off",
+ "key.lqdfxsextras.open_backpack": "Open Backpack",
  "tooltip.lqdfxsextras.magnet.on": "On",
  "tooltip.lqdfxsextras.magnet.off": "Off",
  "tooltip.lqdfxsextras.magnet.range": "Pickup range: %s blocks",
@@ -192,7 +217,15 @@
 
  "block.lqdfxsextras.granite_quartz_ore": "Granite Quartz Ore",
  "block.lqdfxsextras.deepslate_quartz_ore": "Deepslate Quartz Ore",
- "block.lqdfxsextras.stone_quartz_ore": "Quartz Ore",
+
+ "block.lqdfxsextras.backpack": "Backpack",
+ "block.lqdfxsextras.upgraded_backpack": "Upgraded Backpack",
+ "tooltip.lqdfxsextras.backpack.upgraded": "Has room for 4 shulker boxes and 5 tools or weapons",
+ "block.lqdfxsextras.ender_pack": "Ender Pack",
+ "tooltip.lqdfxsextras.backpack.ender": "Opens your ender chest",
+ "tooltip.lqdfxsextras.backpack.hint": "Right-click to open, sneak + right-click on a block to place",
+ "tooltip.lqdfxsextras.backpack.worn": "Wear it and press %s to open",
+ "message.lqdfxsextras.backpack.none": "You're not wearing a backpack",
 
  "block.lqdfxsextras.white_sleeping_bag": "White Sleeping Bag",
  "block.lqdfxsextras.orange_sleeping_bag": "Orange Sleeping Bag",

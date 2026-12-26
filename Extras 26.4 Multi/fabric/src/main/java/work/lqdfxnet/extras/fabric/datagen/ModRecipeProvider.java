@@ -4,23 +4,34 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.recipes.CustomCraftingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
+import net.minecraft.world.item.crafting.DyeRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.block.Blocks;
+import work.lqdfxnet.extras.Lqdfxsextras;
 import work.lqdfxnet.extras.block.ModBlocks;
 import work.lqdfxnet.extras.item.ModItems;
+import work.lqdfxnet.extras.recipe.custom.BackpackUpgradeRecipe;
 
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
@@ -87,6 +98,50 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .unlockedBy("has_stone", has(Blocks.STONE))
                     .save(output);
 
+            // Backpack: a chest wrapped in wool and leather, with gold for the buckles
+            shaped(RecipeCategory.DECORATIONS, ModBlocks.BACKPACK.asBlock())
+                    .pattern("lgl")
+                    .pattern("wcw")
+                    .pattern("lgl")
+                    .define('l', Items.LEATHER)
+                    .define('g', Items.GOLD_INGOT)
+                    .define('w', ItemTags.WOOL)
+                    .define('c', Blocks.CHEST)
+                    .unlockedBy("has_leather", has(Items.LEATHER))
+                    .save(output);
+
+            // Ender Pack: the same with an ender chest. Made from scratch, so nobody loses what's in a backpack
+            shaped(RecipeCategory.DECORATIONS, ModBlocks.ENDER_PACK.asBlock())
+                    .pattern("lgl")
+                    .pattern("wew")
+                    .pattern("lgl")
+                    .define('l', Items.LEATHER)
+                    .define('g', Items.GOLD_INGOT)
+                    .define('w', ItemTags.WOOL)
+                    .define('e', Blocks.ENDER_CHEST)
+                    .unlockedBy("has_ender_chest", has(Blocks.ENDER_CHEST))
+                    .save(output);
+
+            // Dyes like leather armor, so dyes can be mixed. The contents stay inside
+            Item backpack = ModBlocks.BACKPACK.asItem();
+            Item upgradedBackpack = ModBlocks.UPGRADED_BACKPACK.asItem();
+            for (Item item : List.of(backpack, upgradedBackpack)) {
+                CustomCraftingRecipeBuilder.customCrafting(RecipeCategory.MISC, (commonInfo, bookInfo) ->
+                                new DyeRecipe(commonInfo, bookInfo, Ingredient.of(item), tag(ItemTags.DYES), new ItemStackTemplate(item)))
+                        .unlockedBy("has_backpack", has(item))
+                        .save(output, BuiltInRegistries.ITEM.getKey(item).withSuffix("_dyed").toString());
+            }
+
+            // Upgraded backpack: 4 shulker shells around a backpack, which keeps its contents and colour
+            CustomCraftingRecipeBuilder.customCrafting(RecipeCategory.DECORATIONS, (commonInfo, bookInfo) ->
+                            new BackpackUpgradeRecipe(commonInfo, bookInfo, ShapedRecipePattern.of(
+                                    Map.of('s', Ingredient.of(Items.SHULKER_SHELL), 'b', Ingredient.of(backpack)),
+                                    " s ",
+                                    "sbs",
+                                    " s "), new ItemStackTemplate(upgradedBackpack)))
+                    .unlockedBy("has_shulker_shell", has(Items.SHULKER_SHELL))
+                    .save(output, Lqdfxsextras.id("upgraded_backpack").toString());
+
             // Sawmill: same shape as the vanilla stonecutter, with planks instead of stone
             shaped(RecipeCategory.DECORATIONS, ModBlocks.SAWMILL.asBlock())
                     .pattern(" i ")
@@ -151,6 +206,48 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .unlockedBy("has_magnet_tier_2", has(ModItems.MAGNET_TIER_2))
                     .save(output);
 
+            // Sledge Hammers and Excavators: the vanilla tool shapes, with a storage block in the head
+            shaped(RecipeCategory.TOOLS, ModItems.SLEDGE_HAMMER_IRON)
+                    .pattern("ibi")
+                    .pattern(" s ")
+                    .pattern(" s ")
+                    .define('i', ItemTags.IRON_TOOL_MATERIALS)
+                    .define('b', Blocks.IRON_BLOCK)
+                    .define('s', Items.STICK)
+                    .unlockedBy("has_iron_ingot", has(ItemTags.IRON_TOOL_MATERIALS))
+                    .save(output);
+
+            shaped(RecipeCategory.TOOLS, ModItems.SLEDGE_HAMMER_DIAMOND)
+                    .pattern("ibi")
+                    .pattern(" s ")
+                    .pattern(" s ")
+                    .define('i', ItemTags.DIAMOND_TOOL_MATERIALS)
+                    .define('b', Blocks.DIAMOND_BLOCK)
+                    .define('s', Items.STICK)
+                    .unlockedBy("has_diamond", has(ItemTags.DIAMOND_TOOL_MATERIALS))
+                    .save(output);
+
+            shaped(RecipeCategory.TOOLS, ModItems.EXCAVATOR_IRON)
+                    .pattern("b")
+                    .pattern("s")
+                    .pattern("s")
+                    .define('b', Blocks.IRON_BLOCK)
+                    .define('s', Items.STICK)
+                    .unlockedBy("has_iron_ingot", has(ItemTags.IRON_TOOL_MATERIALS))
+                    .save(output);
+
+            shaped(RecipeCategory.TOOLS, ModItems.EXCAVATOR_DIAMOND)
+                    .pattern("b")
+                    .pattern("s")
+                    .pattern("s")
+                    .define('b', Blocks.DIAMOND_BLOCK)
+                    .define('s', Items.STICK)
+                    .unlockedBy("has_diamond", has(ItemTags.DIAMOND_TOOL_MATERIALS))
+                    .save(output);
+
+            netheriteUpgrade(ModItems.SLEDGE_HAMMER_DIAMOND.asItem(), ModItems.SLEDGE_HAMMER_NETHERITE.asItem());
+            netheriteUpgrade(ModItems.EXCAVATOR_DIAMOND.asItem(), ModItems.EXCAVATOR_NETHERITE.asItem());
+
             shaped(RecipeCategory.MISC, ModBlocks.GRASS_CARPET)
                     .pattern("sss")
                     .define('s', Items.SHORT_GRASS)
@@ -160,7 +257,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                     .save(output);
 
 
-            // SLEEPING BAGS: three matching wool over three leather. Any bag + a dye recolors it (like vanilla beds).
+            // SLEEPING BAGS: three matching wool vertical. Any bag + a dye recolors it (like vanilla beds).
             List<Item> bagItems = ModBlocks.SLEEPING_BAGS.values().stream().map(bag -> bag.asItem()).toList();
             for (DyeColor color : DyeColor.values()) {
                 shaped(RecipeCategory.DECORATIONS, ModBlocks.SLEEPING_BAGS.get(color))
@@ -202,6 +299,14 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             // SAWMILL RECIPES (see ModSawingRecipes)
             ModSawingRecipes.buildRecipes(output);
 
+        }
+
+        // Same as netheriteSmithing, which would save the recipe under minecraft:
+        private void netheriteUpgrade(Item base, Item result) {
+            SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(base),
+                            tag(ItemTags.NETHERITE_TOOL_MATERIALS), RecipeCategory.TOOLS, result)
+                    .unlocks("has_netherite_ingot", has(ItemTags.NETHERITE_TOOL_MATERIALS))
+                    .save(output, ResourceKey.create(Registries.RECIPE, Lqdfxsextras.id(getItemName(result) + "_smithing")));
         }
     }
 }

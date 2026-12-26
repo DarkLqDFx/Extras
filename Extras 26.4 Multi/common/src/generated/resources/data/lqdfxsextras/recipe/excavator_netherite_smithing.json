@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "lqdfxsextras:excavator_diamond",
+  "result": {
+    "id": "lqdfxsextras:excavator_netherite"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

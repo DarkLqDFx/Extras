@@ -2,15 +2,21 @@ package work.lqdfxnet.extras.item.buckets;
 
 import net.blay09.mods.balm.Balm;
 import net.minecraft.ChatFormatting;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.npc.villager.VillagerData;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -21,13 +27,22 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
 
 public class VillagerBucketItem extends Item {
-    public VillagerBucketItem(Properties properties) {
+    private final VillagerBucketMob mob;
+
+    public VillagerBucketItem(VillagerBucketMob mob, Properties properties) {
         super(properties);
+        this.mob = mob;
+    }
+
+    public VillagerBucketMob mob() {
+        return mob;
     }
 
     @Override
@@ -46,7 +61,7 @@ public class VillagerBucketItem extends Item {
                 ? clicked
                 : clicked.relative(context.getClickedFace());
 
-        if (!VillagerBucketData.releaseVillager((ServerLevel) level, stack, spawnPos, player.getYRot())) {
+        if (!VillagerBucketData.releaseMob((ServerLevel) level, stack, spawnPos, player.getYRot())) {
             return InteractionResult.FAIL;
         }
 
@@ -67,6 +82,16 @@ public class VillagerBucketItem extends Item {
             return;
         }
 
+        switch (mob) {
+            case VILLAGER -> villagerTooltip(villagerData, context, viewer, builder);
+            case ZOMBIE_VILLAGER -> zombieVillagerTooltip(villagerData, context.registries(), builder);
+            case WANDERING_TRADER -> wanderingTraderTooltip(villagerData, context.registries(), builder);
+        }
+
+        super.appendHoverText(itemStack, context, display, builder, flag);
+    }
+
+    private static void villagerTooltip(CompoundTag villagerData, TooltipContext context, Player viewer, Consumer<Component> builder) {
         // Build a throwaway Villager purely to read its fields — never added to a level
         Villager villager = VillagerBucketData.loadVillager(villagerData, context.registries(), viewer.level());
 
@@ -74,34 +99,63 @@ public class VillagerBucketItem extends Item {
             builder.accept(villager.getCustomName().copy().withStyle(ChatFormatting.BLUE));
         }
 
-        builder.accept(villagerTypeTooltip(villager));
+        builder.accept(villagerTypeTooltip(villager.getVillagerData()));
 
         if (villager.isBaby()) {
             builder.accept(Component.translatable("tooltip.lqdfxsextras.baby"));
         } else {
-            builder.accept(villagerProfessionTooltip(villager));
+            builder.accept(villagerProfessionTooltip(villager.getVillagerData()));
         }
-
-        super.appendHoverText(itemStack, context, display, builder, flag);
     }
 
-    private static Component villagerTypeTooltip(Villager villager) {
-        //VillagerType type = villager.getVillagerData().type().value();
-        Identifier typeId = VillagerBucketData.typeId(villager);
+    // Read straight from the saved data: a zombie villager that is being cured does things to the level when it loads
+    private static void zombieVillagerTooltip(CompoundTag data, HolderLookup.Provider registries, Consumer<Component> builder) {
+        ValueInput input = TagValueInput.create(ProblemReporter.DISCARDING, registries, data);
+        customNameTooltip(input, builder);
+
+        VillagerData villagerData = input.read("VillagerData", VillagerData.CODEC).orElse(null);
+        if (villagerData == null) return;
+
+        builder.accept(villagerTypeTooltip(villagerData));
+        if (input.getBooleanOr("IsBaby", false)) {
+            builder.accept(Component.translatable("tooltip.lqdfxsextras.baby"));
+        } else {
+            builder.accept(villagerProfessionTooltip(villagerData));
+        }
+    }
+
+    private static void wanderingTraderTooltip(CompoundTag data, HolderLookup.Provider registries, Consumer<Component> builder) {
+        ValueInput input = TagValueInput.create(ProblemReporter.DISCARDING, registries, data);
+        customNameTooltip(input, builder);
+
+        int ticksLeft = input.getIntOr("DespawnDelay", 0);   // 0: never leaves (from a spawn egg)
+        if (ticksLeft > 0) {
+            int minutes = Mth.positiveCeilDiv(ticksLeft, SharedConstants.TICKS_PER_MINUTE);
+            builder.accept(Component.translatable("tooltip.lqdfxsextras.trader_time_left", minutes).withStyle(ChatFormatting.GOLD));
+        }
+    }
+
+    private static void customNameTooltip(ValueInput input, Consumer<Component> builder) {
+        input.read("CustomName", ComponentSerialization.CODEC)
+                .ifPresent(name -> builder.accept(name.copy().withStyle(ChatFormatting.BLUE)));
+    }
+
+    private static Component villagerTypeTooltip(VillagerData villagerData) {
+        Identifier typeId = BuiltInRegistries.VILLAGER_TYPE.getKey(villagerData.type().value());
         String biomeName = capitalize(typeId.getPath());
         return Component.translatable("tooltip.lqdfxsextras.villager_type", biomeName)
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC);
     }
 
-    private static Component villagerProfessionTooltip(Villager villager) {
-        Holder<VillagerProfession> profession = villager.getVillagerData().profession();
+    private static Component villagerProfessionTooltip(VillagerData villagerData) {
+        Holder<VillagerProfession> profession = villagerData.profession();
         Identifier professionId = BuiltInRegistries.VILLAGER_PROFESSION.getKey(profession.value());
         Component professionName = Component.translatable("entity.minecraft.villager." + professionId.getPath());
 
         boolean showsLevel = !professionId.getPath().equals("none") && !professionId.getPath().equals("nitwit");
         if (showsLevel) {
             return Component.translatable("tooltip.lqdfxsextras.villager_profession_level",
-                    professionName, villager.getVillagerData().level()).withStyle(ChatFormatting.AQUA);
+                    professionName, villagerData.level()).withStyle(ChatFormatting.AQUA);
         } else if (professionId.getPath().equals("nitwit")) {
             return Component.translatable("entity.minecraft.villager.nitwit").withStyle(ChatFormatting.DARK_GREEN);
         } else {

@@ -5,6 +5,8 @@
     "minecraft:dropper",
     "minecraft:dispenser",
     "lqdfxsextras:duct_block",
+    "lqdfxsextras:backpack",
+    "lqdfxsextras:upgraded_backpack",
     "minecraft:chest"
   ]
 }

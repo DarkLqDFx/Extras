@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name",
+              "minecraft:container",
+              "minecraft:container_loot",
+              "minecraft:lock",
+              "minecraft:dyed_color"
+            ],
+            "source": "block_entity"
+          },
+          "name": "lqdfxsextras:backpack"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "lqdfxsextras:blocks/backpack"
+}

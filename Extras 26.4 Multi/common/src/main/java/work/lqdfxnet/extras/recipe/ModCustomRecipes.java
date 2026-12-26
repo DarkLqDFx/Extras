@@ -4,6 +4,7 @@ import net.blay09.mods.balm.world.item.crafting.BalmRecipeTypeRegistrar;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import work.lqdfxnet.extras.dust.ToolCoatingRecipe;
+import work.lqdfxnet.extras.recipe.custom.BackpackUpgradeRecipe;
 import work.lqdfxnet.extras.recipe.custom.SawMillRecipe;
 import work.lqdfxnet.extras.recipe.custom.StoneCrushingRecipe;
 
@@ -19,6 +20,9 @@ public class ModCustomRecipes {
 
     /* Tool coatings: crafting grid */
     public static Supplier<RecipeSerializer<ToolCoatingRecipe>> TOOL_COATING_SERIALIZER;
+
+    /* Backpack upgrade: crafting grid */
+    public static Supplier<RecipeSerializer<BackpackUpgradeRecipe>> BACKPACK_UPGRADE_SERIALIZER;
 
     public static void initialize(BalmRecipeTypeRegistrar recipes) {
         STONE_CRUSHING_SERIALIZER = recipes.registerSerializer("stone_crushing",
@@ -41,5 +45,8 @@ public class ModCustomRecipes {
 
         TOOL_COATING_SERIALIZER = recipes.registerSerializer("tool_coating",
                 id -> new RecipeSerializer<>(ToolCoatingRecipe.CODEC, ToolCoatingRecipe.STREAM_CODEC)).asSupplier();
+
+        BACKPACK_UPGRADE_SERIALIZER = recipes.registerSerializer("backpack_upgrade",
+                id -> new RecipeSerializer<>(BackpackUpgradeRecipe.CODEC, BackpackUpgradeRecipe.STREAM_CODEC)).asSupplier();
     }
 }

@@ -1,0 +1,15 @@
+{
+  "type": "lqdfxsextras:backpack_upgrade",
+  "key": {
+    "b": "lqdfxsextras:backpack",
+    "s": "minecraft:shulker_shell"
+  },
+  "pattern": [
+    " s ",
+    "sbs",
+    " s "
+  ],
+  "result": {
+    "id": "lqdfxsextras:upgraded_backpack"
+  }
+}

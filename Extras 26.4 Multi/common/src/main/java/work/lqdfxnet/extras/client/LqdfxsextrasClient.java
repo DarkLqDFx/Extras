@@ -10,8 +10,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 import work.lqdfxnet.extras.block.ModBlockEntities;
 import work.lqdfxnet.extras.block.ModBlocks;
+import work.lqdfxnet.extras.block.backpack.BackpackBlockEntity;
 import work.lqdfxnet.extras.block.filteredhopper.FilteredHopperRenderer;
+import work.lqdfxnet.extras.item.backpack.BackpackItem;
 import work.lqdfxnet.extras.menu.ModMenuTypes;
+import work.lqdfxnet.extras.menu.custom.BackpackScreen;
 import work.lqdfxnet.extras.menu.custom.DuctScreen;
 import work.lqdfxnet.extras.menu.custom.FilteredHopperScreen;
 import work.lqdfxnet.extras.menu.custom.MagnetFilterScreen;
@@ -30,11 +33,27 @@ public class LqdfxsextrasClient {
             screens.register("filtered_hopper_menu", ModMenuTypes.FILTERED_HOPPER_MENU::get, FilteredHopperScreen::new);
             screens.register("duct_menu", ModMenuTypes.DUCT_MENU::get, DuctScreen::new);
             screens.register("magnet_filter_menu", ModMenuTypes.MAGNET_FILTER_MENU::get, MagnetFilterScreen::new);
+            screens.register("backpack_menu", ModMenuTypes.BACKPACK_MENU::get, BackpackScreen::new);
+            screens.register("upgraded_backpack_menu", ModMenuTypes.UPGRADED_BACKPACK_MENU::get, BackpackScreen::new);
+            screens.register("ender_pack_menu", ModMenuTypes.ENDER_PACK_MENU::get, BackpackScreen::new);
         });
 
         // Draws the filter item spinning inside the Filtered Hopper's glass box
         registrars.blockEntityRenderers(renderers ->
                 renderers.register(ModBlockEntities.FILTERED_HOPPER_BE.asHolder(), FilteredHopperRenderer::new));
+
+        // Tints the cloth of a placed backpack. The item gets its colour in assets/lqdfxsextras/items/backpack.json
+        registrars.blockColors(colors -> colors.register(List.of(new BlockTintSource() {
+            @Override
+            public int colorInWorld(@NonNull BlockState state, @NonNull BlockAndTintGetter level, @NonNull BlockPos pos) {
+                return level.getBlockEntity(pos) instanceof BackpackBlockEntity backpack ? backpack.getTint() : BackpackItem.UNDYED;
+            }
+
+            @Override
+            public int color(@NonNull BlockState state) {
+                return BackpackItem.UNDYED;
+            }
+        }), ModBlocks.BACKPACK, ModBlocks.UPGRADED_BACKPACK));
 
         registrars.blockColors(colors -> colors.register(List.of(new BlockTintSource() {
             @Override
@@ -48,6 +67,8 @@ public class LqdfxsextrasClient {
             }
         }), ModBlocks.GRASS_CARPET));
 
+        AreaOutline.initialize();
+        BackpackKey.initialize(registrars);
         MagnetKey.initialize(registrars);
         NameTagRenameClient.initialize();
         DustTooltips.initialize();

@@ -11,6 +11,7 @@
     "LargeFireballMixin",
     "ServerExplosionMixin",
     "ServerLevelMixin",
+    "ShulkerBoxBlockEntityMixin",
     "SilverfishMergeGoalMixin",
     "SilverfishWakeUpGoalMixin"
   ],

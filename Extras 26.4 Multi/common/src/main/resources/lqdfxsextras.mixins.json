@@ -5,12 +5,19 @@
   "refmap": "lqdfxsextras.refmap.json",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "EnchantmentHelperMixin"
+    "EnchantmentHelperMixin",
+    "MobMixin",
+    "ServerPlayerGameModeMixin"
   ],
   "client": [
     "AbstractSoundInstanceAccessor",
     "MinecartSoundInstanceMixin",
-    "RidingEntitySoundInstanceMixin"
+    "RidingEntitySoundInstanceMixin",
+    "client.AbstractContainerScreenMixin",
+    "client.CapeLayerMixin",
+    "client.HumanoidMobRendererMixin",
+    "client.HumanoidRenderersMixin",
+    "client.HumanoidRenderStateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

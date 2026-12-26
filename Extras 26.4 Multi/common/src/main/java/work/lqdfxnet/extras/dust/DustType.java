@@ -65,6 +65,10 @@ public enum DustType {
         return null;
     }
 
+    public ItemStack stack(int count) {
+        return new ItemStack(item.get(), count);
+    }
+
     public boolean hasRepairs() {
         return repairs != null;
     }

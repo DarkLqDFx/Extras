@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "lqdfxsextras:sledge_hammer_diamond",
+  "result": {
+    "id": "lqdfxsextras:sledge_hammer_netherite"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "e": "minecraft:ender_chest",
+    "g": "minecraft:gold_ingot",
+    "l": "minecraft:leather",
+    "w": "#minecraft:wool"
+  },
+  "pattern": [
+    "lgl",
+    "wew",
+    "lgl"
+  ],
+  "result": {
+    "id": "lqdfxsextras:ender_pack"
+  }
+}

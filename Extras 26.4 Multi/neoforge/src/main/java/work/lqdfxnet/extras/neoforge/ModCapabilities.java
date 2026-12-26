@@ -26,5 +26,8 @@ public class ModCapabilities {
 
         event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.STONE_CRUSHER_BE.asSupplier().get(),
                 (crusher, side) -> side == null ? null : new WorldlyContainerWrapper(crusher, side));
+
+        event.registerBlockEntity(Capabilities.Item.BLOCK, ModBlockEntities.BACKPACK_BE.asSupplier().get(),
+                (backpack, side) -> side == null ? null : new WorldlyContainerWrapper(backpack, side));
     }
 }

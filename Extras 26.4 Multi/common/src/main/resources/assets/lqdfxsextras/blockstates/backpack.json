@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "lqdfxsextras:block/backpack" },
+    "facing=east": { "model": "lqdfxsextras:block/backpack", "y": 90 },
+    "facing=south": { "model": "lqdfxsextras:block/backpack", "y": 180 },
+    "facing=west": { "model": "lqdfxsextras:block/backpack", "y": 270 }
+  }
+}

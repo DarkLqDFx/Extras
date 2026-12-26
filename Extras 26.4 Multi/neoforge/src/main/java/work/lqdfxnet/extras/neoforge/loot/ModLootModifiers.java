@@ -20,6 +20,9 @@ public class ModLootModifiers {
     public static final Supplier<MapCodec<WitherFragmentModifier>> WITHER_FRAGMENT =
             LOOT_MODIFIERS.register("wither_fragment", () -> WitherFragmentModifier.CODEC);
 
+    public static final Supplier<MapCodec<BackpackChestModifier>> BACKPACK_CHEST =
+            LOOT_MODIFIERS.register("backpack_chest", () -> BackpackChestModifier.CODEC);
+
     public static void register(IEventBus eventBus) {
         LOOT_MODIFIERS.register(eventBus);
     }

@@ -49,10 +49,19 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(Blocks.DROPPER.builtInRegistryHolder().key())
                 .add(Blocks.DISPENSER.builtInRegistryHolder().key())
                 .add(ModBlocks.DUCT_BLOCK.asResourceKey())
+                .add(ModBlocks.BACKPACK.asResourceKey())
+                .add(ModBlocks.UPGRADED_BACKPACK.asResourceKey())
                 .add(Blocks.CHEST.builtInRegistryHolder().key());
 
+        // The Chisel already refuses blocks harder than 4 and anything with an inventory
         tag(ModTags.Blocks.CHISEL_BLACKLIST)
-                .addTag(ORES);
+                .addTag(ORES)
+                .add(Blocks.OBSIDIAN.builtInRegistryHolder().key())
+                .add(Blocks.CRYING_OBSIDIAN.builtInRegistryHolder().key())
+                .add(Blocks.RESPAWN_ANCHOR.builtInRegistryHolder().key())
+                .add(Blocks.NETHERITE_BLOCK.builtInRegistryHolder().key())
+                .add(Blocks.HEAVY_CORE.builtInRegistryHolder().key())
+                .add(Blocks.REINFORCED_DEEPSLATE.builtInRegistryHolder().key());
                 //.add(Blocks.BUDDING_AMETHYST);
 
         tag(ORES)

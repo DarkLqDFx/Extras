@@ -5,8 +5,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.DyeColor;
 import work.lqdfxnet.extras.block.ModBlocks;
 import work.lqdfxnet.extras.item.ModItems;
+import work.lqdfxnet.extras.item.backpack.BackpackItem;
 
 public class ModCreativeModeTabs {
 
@@ -21,6 +23,10 @@ public class ModCreativeModeTabs {
                        output.accept(ModBlocks.STONE_CRUSHER_BLOCK);
                        output.accept(ModBlocks.SAWMILL);
                        output.accept(ModBlocks.GRASS_CARPET);
+                       output.accept(ModBlocks.BACKPACK);
+                       for (DyeColor color : DyeColor.values()) output.accept(BackpackItem.dyed(color));
+                       output.accept(ModBlocks.UPGRADED_BACKPACK);
+                       output.accept(ModBlocks.ENDER_PACK);
                        ModBlocks.SLEEPING_BAGS.values().forEach(output::accept);
 
                        // Items
@@ -37,6 +43,12 @@ public class ModCreativeModeTabs {
                        output.accept(ModItems.MAGNET_TIER_1);
                        output.accept(ModItems.MAGNET_TIER_2);
                        output.accept(ModItems.MAGNET_TIER_3);
+                       output.accept(ModItems.SLEDGE_HAMMER_IRON);
+                       output.accept(ModItems.SLEDGE_HAMMER_DIAMOND);
+                       output.accept(ModItems.SLEDGE_HAMMER_NETHERITE);
+                       output.accept(ModItems.EXCAVATOR_IRON);
+                       output.accept(ModItems.EXCAVATOR_DIAMOND);
+                       output.accept(ModItems.EXCAVATOR_NETHERITE);
 
                        /* Overworld Ores */
                         output.accept(ModBlocks.GRANITE_QUARTZ_ORE);

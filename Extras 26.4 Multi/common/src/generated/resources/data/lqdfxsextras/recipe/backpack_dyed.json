@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "result": {
+    "id": "lqdfxsextras:backpack"
+  },
+  "target": "lqdfxsextras:backpack"
+}

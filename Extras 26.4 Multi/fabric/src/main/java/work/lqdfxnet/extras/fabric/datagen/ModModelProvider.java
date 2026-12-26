@@ -36,6 +36,12 @@ public class ModModelProvider extends FabricModelProvider {
         itemModels.generateFlatItem(ModItems.MAGNET_TIER_1.asItem(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.MAGNET_TIER_2.asItem(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.MAGNET_TIER_3.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.SLEDGE_HAMMER_IRON.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.SLEDGE_HAMMER_DIAMOND.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.SLEDGE_HAMMER_NETHERITE.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.EXCAVATOR_IRON.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.EXCAVATOR_DIAMOND.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.EXCAVATOR_NETHERITE.asItem(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
         // Duct block, filtered hopper + villager buckets are intentionally NOT generated here.
         // Their block state / model / item JSONs are handwritten in src/main/resources.

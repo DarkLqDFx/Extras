@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "b": "minecraft:iron_block",
+    "i": "#minecraft:iron_tool_materials",
+    "s": "minecraft:stick"
+  },
+  "pattern": [
+    "ibi",
+    " s ",
+    " s "
+  ],
+  "result": {
+    "id": "lqdfxsextras:sledge_hammer_iron"
+  }
+}

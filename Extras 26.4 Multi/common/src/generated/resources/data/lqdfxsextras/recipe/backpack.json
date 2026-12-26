@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "c": "minecraft:chest",
+    "g": "minecraft:gold_ingot",
+    "l": "minecraft:leather",
+    "w": "#minecraft:wool"
+  },
+  "pattern": [
+    "lgl",
+    "wcw",
+    "lgl"
+  ],
+  "result": {
+    "id": "lqdfxsextras:backpack"
+  }
+}

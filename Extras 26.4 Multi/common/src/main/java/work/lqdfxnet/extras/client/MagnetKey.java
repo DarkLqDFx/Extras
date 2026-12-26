@@ -5,7 +5,6 @@ import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
 import net.blay09.mods.balm.client.platform.event.callback.ClientTickCallback;
 import net.minecraft.client.KeyMapping;
-import work.lqdfxnet.extras.Lqdfxsextras;
 import work.lqdfxnet.extras.item.magnet.MagnetToggle;
 
 /** The key that turns magnets on and off, M unless the player changes it in the vanilla Controls screen. */
@@ -15,7 +14,7 @@ public class MagnetKey {
 
     public static void initialize(BalmClientRegistrars registrars) {
         registrars.keyMappings(keys -> toggleMagnet = keys.register(MagnetToggle.KEY_NAME,
-                InputConstants.KEY_M, KeyMapping.Category.register(Lqdfxsextras.id("keys"))));
+                InputConstants.KEY_M, ModKeys.CATEGORY));
 
         ClientTickCallback.AFTER.register(client -> {
             while (toggleMagnet.consumeClick()) {

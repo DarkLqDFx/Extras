@@ -48,6 +48,7 @@ public class Config {
     public static final Value<List<String>> imsTools;
     public static final Value<Boolean> imsTNTBreaksEnable;
     public static final Value<Integer> imsTNTBreakRadius;
+    public static final Value<Boolean> excavatorPaths;
 
     // Harvesting Tweaks
     public static final Value<Boolean> ihuReplantEnabled;
@@ -62,6 +63,11 @@ public class Config {
     public static final Value<Boolean> dustRepairs;
     public static final Value<Boolean> toolCoatings;
     public static final Value<Integer> coatingUses;
+
+    // Backpacks (chances in percent)
+    public static final Value<Double> backpackChestChance;
+    public static final Value<Double> backpackMobChance;
+    public static final Value<Double> backpackMobLootChance;
 
     // Minecart Tweaks
     public static final Value<Boolean> mmWoolEnabled;
@@ -105,6 +111,10 @@ public class Config {
         imsTNTBreakRadius = new Value<>(mining.property("tntBreakRadius")
                 .comment("Radius of Bedrock affected by blast. Note: TNT must be on Bedrock to be effective!")
                 .intOf(1, 1, 3));
+
+        // Synced: the client has to know if a right-click does anything
+        excavatorPaths = new Value<>(mining.property("excavatorPaths").synced()
+                .comment("Excavators make 3x3 paths on right-click, or a single block while sneaking").boolOf(false));
 
         /* -----------------------------------------------------------
          * Harvesting Tweaks
@@ -150,6 +160,15 @@ public class Config {
                 .comment("Uses each dust adds to a coating. A tool holds up to 8 dust").intOf(50, 1, 1000));
 
         /* -----------------------------------------------------------
+         * Backpacks (which chests and mobs is in FoundBackpacks)
+         * ----------------------------------------------------------- */
+        var backpacks = schema.category("Backpacks").comment("Backpacks found in the world");
+
+        backpackChestChance = percent(backpacks, "chestChance", 5, "Chance in percent that a dungeon, mineshaft or village chest holds a backpack. 0 = never");
+        backpackMobChance = percent(backpacks, "mobChance", 1, "Chance in percent that a zombie, skeleton or piglin spawns wearing a backpack. 0 = never");
+        backpackMobLootChance = percent(backpacks, "mobLootChance", 33, "Chance in percent that a backpack worn by a mob has some loot in it");
+
+        /* -----------------------------------------------------------
          * Minecart Tweaks
          * ----------------------------------------------------------- */
         var minecarts = schema.category("Minecart Tweaks").comment("Minecart Tweaks");
@@ -165,6 +184,10 @@ public class Config {
 
     private static Value<Boolean> bool(ConfigCategoryBuilder category, String name, boolean defaultValue, String comment) {
         return new Value<>(category.property(name).comment(comment).boolOf(defaultValue));
+    }
+
+    private static Value<Double> percent(ConfigCategoryBuilder category, String name, double defaultValue, String comment) {
+        return new Value<>(category.property(name).comment(comment).doubleOf(defaultValue, 0.0, 100.0));
     }
 
     // A list of item ids. Only the format is checked: on Fabric other mods may not have registered their items yet

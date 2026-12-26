@@ -8,8 +8,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import work.lqdfxnet.extras.item.ModItems;
+import work.lqdfxnet.extras.item.backpack.FoundBackpacks;
 
-/** Fabric version of the NeoForge loot modifier: a wither skeleton killed by a player drops a skull fragment when it didn't drop a skull. */
+/**
+ * Fabric version of the NeoForge loot modifiers. A wither skeleton killed by a player drops a skull fragment when it didn't
+ * drop a skull, and some loot chests hold a backpack.
+ */
 public class FabricLootDrops {
 
     private static final ResourceKey<LootTable> WITHER_SKELETON =
@@ -22,5 +26,8 @@ public class FabricLootDrops {
                 drops.add(ModItems.WITHER_SKELETON_FRAGMENTED_SKULL.createStack());
             }
         });
+
+        LootTableEvents.MODIFY_DROPS.register((table, context, drops) -> table.unwrapKey().ifPresent(key ->
+                FoundBackpacks.addToChest(key.identifier(), context.getRandom(), drops::add)));
     }
 }

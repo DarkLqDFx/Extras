@@ -44,7 +44,6 @@ public class ReplantCropBlock {
         if (state.getBlock() instanceof CropBlock || state.getBlock() instanceof CocoaBlock || state.getBlock() instanceof NetherWartBlock) {
             int replantCount = 0;
             if (isMature(state) && radius == 0) {
-                debugInfo("Harvesting single crop block {} is mature!", state.getBlock());
                 doHarvest(level, state, origin);
                 replantCount++;
             } else if (radius >= 1) {

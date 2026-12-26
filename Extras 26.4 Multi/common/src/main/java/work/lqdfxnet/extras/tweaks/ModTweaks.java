@@ -1,6 +1,9 @@
 package work.lqdfxnet.extras.tweaks;
 
+import work.lqdfxnet.extras.block.backpack.AbstractBackpackBlock;
 import work.lqdfxnet.extras.dust.ToolCoating;
+import work.lqdfxnet.extras.item.areatool.AreaMining;
+import work.lqdfxnet.extras.item.backpack.BackpackOpening;
 import work.lqdfxnet.extras.item.buckets.VillagerBucketEvent;
 import work.lqdfxnet.extras.item.magnet.MagnetPickup;
 import work.lqdfxnet.extras.item.magnet.MagnetToggle;
@@ -20,7 +23,10 @@ import work.lqdfxnet.extras.tweaks.waxedpoi.WaxedPoi;
 public class ModTweaks {
 
     public static void initialize() {
+        AreaMining.initialize();
         ArmorStandMannequin.initialize();
+        AbstractBackpackBlock.initialize();
+        BackpackOpening.initialize();
         MagnetPickup.initialize();
         MagnetToggle.initialize();
         MiningSpeed.initialize();

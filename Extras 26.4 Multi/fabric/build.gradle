@@ -104,7 +104,7 @@ modrinth {
 
 tasks.register('collectJar', Copy) {
     from tasks.named('jar')
-    into "D:/Minecraft Mods Dev/InteliJ Projects/_Jar Files_/"
+    into "D:/Minecraft Mods Dev/InteliJ Projects/LqDFx's Mods/_Latest_Builds"
 }
 
 tasks.named('build') {

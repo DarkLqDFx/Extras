@@ -2,6 +2,9 @@ package work.lqdfxnet.extras.block;
 
 import net.blay09.mods.balm.world.level.block.BalmBlockRegistrar;
 import net.blay09.mods.balm.world.level.block.DeferredBlock;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.DyeColor;
@@ -14,8 +17,12 @@ import net.minecraft.world.level.material.PushReaction;
 import work.lqdfxnet.extras.block.sawmill.SawmillBlock;
 import work.lqdfxnet.extras.block.sleepingbag.SleepingBag;
 import work.lqdfxnet.extras.block.stonecrusher.StoneCrusherBlock;
+import work.lqdfxnet.extras.block.backpack.BackpackBlock;
+import work.lqdfxnet.extras.block.backpack.EnderPackBlock;
 import work.lqdfxnet.extras.block.duct.DuctBlock;
 import work.lqdfxnet.extras.block.filteredhopper.FilteredHopperBlock;
+import work.lqdfxnet.extras.item.backpack.BackpackItem;
+import work.lqdfxnet.extras.item.backpack.BackpackType;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Function;
@@ -27,6 +34,9 @@ public class ModBlocks {
     public static DeferredBlock STONE_CRUSHER_BLOCK;
     public static DeferredBlock SAWMILL;
     public static DeferredBlock GRASS_CARPET;
+    public static DeferredBlock BACKPACK;
+    public static DeferredBlock UPGRADED_BACKPACK;
+    public static DeferredBlock ENDER_PACK;
     public static DeferredBlock GRANITE_QUARTZ_ORE;
     public static DeferredBlock DEEPSLATE_QUARTZ_ORE;
 
@@ -94,11 +104,32 @@ public class ModBlocks {
             ).withDefaultItem(itemProps -> itemProps.stacksTo(1)).asDeferredBlock());
         }
 
+        // Backpack: 27 slots that stay inside when it's picked up. The dye colour is stored on it, so one block covers them all
+        BACKPACK = registerBackpack(blocks, "backpack", BackpackType.BASIC);
+        // The same with a 4th row for shulker boxes and tools
+        UPGRADED_BACKPACK = registerBackpack(blocks, "upgraded_backpack", BackpackType.UPGRADED);
+
+        // Ender Pack: opens the player's ender chest. Glows like one when placed
+        ENDER_PACK = blocks.register(
+                "ender_pack",
+                properties -> new EnderPackBlock(properties
+                        .mapColor(MapColor.STONE)
+                        .strength(0.8F)
+                        .sound(BlockSoundSets.WOOL)
+                        .lightLevel(state -> 7)
+                        .forceSolidOn()
+                        .noOcclusion()
+                        .pushReaction(PushReaction.POPPED)),
+                properties -> properties
+        ).withItem(BackpackItem::new, itemProps -> itemProps.stacksTo(1)
+                .component(DataComponents.EQUIPPABLE, BackpackItem.WORN_ON_BACK)
+                .dispensed(DispenseBehaviorIds.EQUIPMENT)).asDeferredBlock();
+
         // Overworld quartz ores - XP matches vanilla Nether quartz ore
 
         GRANITE_QUARTZ_ORE = registerBlock(blocks,
                 "granite_quartz_ore",
-                properties -> new DropExperienceBlock(UniformInt.of(3, 7),properties
+                properties -> new DropExperienceBlock(UniformInt.of(2, 5),properties
                         .mapColor(MapColor.QUARTZ)
                         .instrument(NoteBlockInstrument.BASEDRUM)
                         .requiresCorrectToolForDrops()
@@ -108,7 +139,7 @@ public class ModBlocks {
 
         DEEPSLATE_QUARTZ_ORE = registerBlock(blocks,
                 "deepslate_quartz_ore",
-                properties -> new DropExperienceBlock(UniformInt.of(3, 7),properties
+                properties -> new DropExperienceBlock(UniformInt.of(2, 5),properties
                         .mapColor(MapColor.NETHER)
                         .instrument(NoteBlockInstrument.BASEDRUM)
                         .requiresCorrectToolForDrops()
@@ -118,6 +149,23 @@ public class ModBlocks {
     }
 
     // Registers the block together with its item
+    private static DeferredBlock registerBackpack(BalmBlockRegistrar blocks, String name, BackpackType type) {
+        return blocks.register(
+                name,
+                properties -> new BackpackBlock(type, properties
+                        .mapColor(MapColor.WOOL)
+                        .strength(0.8F)
+                        .sound(BlockSoundSets.WOOL)
+                        .forceSolidOn()
+                        .noOcclusion()
+                        .pushReaction(PushReaction.POPPED)),
+                properties -> properties
+        ).withItem(BackpackItem::new, itemProps -> itemProps.stacksTo(1)
+                .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
+                .component(DataComponents.EQUIPPABLE, BackpackItem.WORN_ON_BACK)
+                .dispensed(DispenseBehaviorIds.EQUIPMENT)).asDeferredBlock();
+    }
+
     private static DeferredBlock registerBlock(BalmBlockRegistrar blocks, String name, Function<BlockBehaviour.Properties, Block> constructor) {
         return blocks.register(name, constructor, properties -> properties).withDefaultItem().asDeferredBlock();
     }

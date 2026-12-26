@@ -1,0 +1,7 @@
+{
+  "parent": "lqdfxsextras:block/backpack",
+  "textures": {
+    "0": "lqdfxsextras:block/ender_pack",
+    "particle": "lqdfxsextras:block/ender_pack"
+  }
+}
