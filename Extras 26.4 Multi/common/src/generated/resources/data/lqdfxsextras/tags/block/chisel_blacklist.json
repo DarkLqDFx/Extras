@@ -1,5 +1,11 @@
 {
   "values": [
-    "#c:ores"
+    "#c:ores",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:respawn_anchor",
+    "minecraft:netherite_block",
+    "minecraft:heavy_core",
+    "minecraft:reinforced_deepslate"
   ]
 }

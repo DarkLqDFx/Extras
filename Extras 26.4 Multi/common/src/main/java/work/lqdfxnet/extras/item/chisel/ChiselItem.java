@@ -5,6 +5,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.WorldlyContainerHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -20,6 +21,10 @@ import work.lqdfxnet.extras.tag.ModTags;
 
 
 public class ChiselItem extends Item {
+
+    // Blocks harder than this can't be chiselled in survival
+    private static final float MAX_HARDNESS = 4.0F;
+
     public ChiselItem(Properties properties) {
         super(properties);
     }
@@ -35,10 +40,13 @@ public class ChiselItem extends Item {
 
         BlockPos pos = context.getClickedPos();
         BlockState oldState = level.getBlockState(pos);
-        if ((oldState.is(ModTags.Blocks.CHISEL_BLACKLIST) && !player.isCreative())
+        float hardness = oldState.getDestroySpeed(level, pos);
+        boolean tooTough = oldState.is(ModTags.Blocks.CHISEL_BLACKLIST) || hardness > MAX_HARDNESS;
+        if ((tooTough && !player.isCreative())
                 || oldState.is(blockItem.getBlock())                 // already that block
                 || oldState.hasBlockEntity()                         // chests, furnaces… would spill/lose data
-                || oldState.getDestroySpeed(level, pos) < 0          // bedrock, barriers
+                || oldState.getBlock() instanceof WorldlyContainerHolder // composter: an inventory without a block entity
+                || hardness < 0                                      // bedrock, barriers
                 || !level.mayInteract(player, pos)) {                // spawn protection
             return InteractionResult.FAIL;                           // blocks the offhand, no arm swing
         }
@@ -58,7 +66,7 @@ public class ChiselItem extends Item {
                 Block.dropResources(oldState, level, pos, null, player, context.getItemInHand());
             }
             level.playSound(null, pos, SoundEvents.COPPER.hitSound().orElseThrow().value(), SoundSource.PLAYERS);
-            context.getItemInHand().hurtAndBreak(1, player, context.getHand());
+            context.getItemInHand().hurtAndBreak(durabilityCost(hardness), player, context.getHand());
             return InteractionResult.SUCCESS;
         }
 
@@ -67,5 +75,10 @@ public class ChiselItem extends Item {
         return InteractionResult.FAIL;
     }
 
+    // Harder blocks wear the Chisel more: under 2 costs 1, 2 to under 3 costs 2, 3 and up costs 3
+    private static int durabilityCost(float hardness) {
+        if (hardness < 2.0F) return 1;
+        return hardness < 3.0F ? 2 : 3;
+    }
 
 }
