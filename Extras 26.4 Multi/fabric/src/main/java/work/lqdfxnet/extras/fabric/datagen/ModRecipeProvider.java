@@ -112,11 +112,11 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
             // Ender Pack: the same with an ender chest. Made from scratch, so nobody loses what's in a backpack
             shaped(RecipeCategory.DECORATIONS, ModBlocks.ENDER_PACK.asBlock())
-                    .pattern("lgl")
+                    .pattern("lil")
                     .pattern("wew")
-                    .pattern("lgl")
+                    .pattern("lil")
                     .define('l', Items.LEATHER)
-                    .define('g', Items.GOLD_INGOT)
+                    .define('i', Items.IRON_INGOT)
                     .define('w', ItemTags.WOOL)
                     .define('e', Blocks.ENDER_CHEST)
                     .unlockedBy("has_ender_chest", has(Blocks.ENDER_CHEST))
